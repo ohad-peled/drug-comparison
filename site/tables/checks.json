@@ -1,0 +1,982 @@
+[
+	{
+		"id": "T1 a",
+		"title": "Three identical rows of 25000 on 1 Feb 2008: diagnosis rows, first and second diagnosis day",
+		"expected": [
+			1,
+			31,
+			null
+		],
+		"found": [
+			1,
+			31,
+			null
+		],
+		"status": "passed",
+		"as_expected": true
+	},
+	{
+		"id": "T1 b",
+		"title": "Condition 25001: code lists of the patient",
+		"expected": [],
+		"found": [],
+		"status": "passed",
+		"as_expected": true
+	},
+	{
+		"id": "T1 c",
+		"title": "Condition 25002: code lists of the patient",
+		"expected": [
+			"type_2_diabetes"
+		],
+		"found": [
+			"type_2_diabetes"
+		],
+		"status": "passed",
+		"as_expected": true
+	},
+	{
+		"id": "T1 d",
+		"title": "Procedure row 340, not hospital: code lists of the patient",
+		"expected": [
+			"multiple_sclerosis",
+			"type_2_diabetes"
+		],
+		"found": [
+			"multiple_sclerosis",
+			"type_2_diabetes"
+		],
+		"status": "passed",
+		"as_expected": true
+	},
+	{
+		"id": "T1 e",
+		"title": "Procedure row 340, hospital: code lists of the patient",
+		"expected": [
+			"type_2_diabetes"
+		],
+		"found": [
+			"type_2_diabetes"
+		],
+		"status": "passed",
+		"as_expected": true
+	},
+	{
+		"id": "T1 f",
+		"title": "Procedure row 4019, not hospital: code lists of the patient",
+		"expected": [
+			"high_blood_pressure",
+			"type_2_diabetes"
+		],
+		"found": [
+			"high_blood_pressure",
+			"type_2_diabetes"
+		],
+		"status": "passed",
+		"as_expected": true
+	},
+	{
+		"id": "T1 g",
+		"title": "Pill with metformin and glipizide on 1 Mar 2009: drug and first use day",
+		"expected": [
+			[
+				0,
+				425
+			],
+			[
+				2,
+				425
+			]
+		],
+		"found": [
+			[
+				0,
+				425
+			],
+			[
+				2,
+				425
+			]
+		],
+		"status": "passed",
+		"as_expected": true
+	},
+	{
+		"id": "T1 h",
+		"title": "The same pill, pair metformin and rosiglitazone: metformin first use day, rosiglitazone used",
+		"expected": [
+			425,
+			false
+		],
+		"found": [
+			425,
+			false
+		],
+		"status": "passed",
+		"as_expected": true
+	},
+	{
+		"id": "T1 i",
+		"title": "Metformin on 5 May and 1 Mar 2009: first use day",
+		"expected": 425,
+		"found": 425,
+		"status": "passed",
+		"as_expected": true
+	},
+	{
+		"id": "T1 j",
+		"title": "Two visits 9201 on the same day and one visit 9202: hospital stays",
+		"expected": 1,
+		"found": 1,
+		"status": "passed",
+		"as_expected": true
+	},
+	{
+		"id": "T1 m",
+		"title": "Visits 366, 365, 1 and 0 days before the first use: visits before",
+		"expected": 2,
+		"found": 2,
+		"status": "passed",
+		"as_expected": true
+	},
+	{
+		"id": "T1 k",
+		"title": "Age at day 0, calculated in the browser",
+		"expected": null,
+		"found": null,
+		"status": "not built",
+		"as_expected": null
+	},
+	{
+		"id": "T1 l",
+		"title": "Age at day 0, calculated in the browser",
+		"expected": null,
+		"found": null,
+		"status": "not built",
+		"as_expected": null
+	},
+	{
+		"id": "D1",
+		"title": "Rows per table",
+		"expected": [
+			[
+				"condition_occurrence",
+				12695221
+			],
+			[
+				"death",
+				4635
+			],
+			[
+				"drug_exposure",
+				5423469
+			],
+			[
+				"observation_period",
+				90217
+			],
+			[
+				"person",
+				100000
+			],
+			[
+				"procedure_occurrence",
+				11897410
+			],
+			[
+				"visit_occurrence",
+				4785453
+			]
+		],
+		"found": [
+			[
+				"condition_occurrence",
+				12695221
+			],
+			[
+				"death",
+				4635
+			],
+			[
+				"drug_exposure",
+				5423469
+			],
+			[
+				"observation_period",
+				90217
+			],
+			[
+				"person",
+				100000
+			],
+			[
+				"procedure_occurrence",
+				11897410
+			],
+			[
+				"visit_occurrence",
+				4785453
+			]
+		],
+		"status": "passed",
+		"as_expected": true
+	},
+	{
+		"id": "D2",
+		"title": "Tables whose columns or column order differ from OMOP v5.2",
+		"expected": [],
+		"found": [],
+		"status": "passed",
+		"as_expected": true
+	},
+	{
+		"id": "D3",
+		"title": "Repeated row IDs; repeated patients in person, death and observation_period",
+		"expected": [
+			[
+				"condition_occurrence",
+				0
+			],
+			[
+				"death",
+				0
+			],
+			[
+				"drug_exposure",
+				0
+			],
+			[
+				"observation_period",
+				0
+			],
+			[
+				"person",
+				0
+			],
+			[
+				"procedure_occurrence",
+				0
+			],
+			[
+				"visit_occurrence",
+				0
+			]
+		],
+		"found": [
+			[
+				"condition_occurrence",
+				0
+			],
+			[
+				"death",
+				0
+			],
+			[
+				"drug_exposure",
+				0
+			],
+			[
+				"observation_period",
+				0
+			],
+			[
+				"person",
+				0
+			],
+			[
+				"procedure_occurrence",
+				0
+			],
+			[
+				"visit_occurrence",
+				0
+			]
+		],
+		"status": "passed",
+		"as_expected": true
+	},
+	{
+		"id": "D4",
+		"title": "Records of unknown patients; visit IDs of a missing visit or another patient",
+		"expected": "0 on every line",
+		"found": [
+			[
+				"condition_occurrence patient",
+				0
+			],
+			[
+				"condition_occurrence visit",
+				0
+			],
+			[
+				"death patient",
+				0
+			],
+			[
+				"drug_exposure patient",
+				0
+			],
+			[
+				"drug_exposure visit",
+				0
+			],
+			[
+				"observation_period patient",
+				0
+			],
+			[
+				"procedure_occurrence patient",
+				0
+			],
+			[
+				"procedure_occurrence visit",
+				0
+			],
+			[
+				"visit_occurrence patient",
+				0
+			]
+		],
+		"status": "passed",
+		"as_expected": true
+	},
+	{
+		"id": "D5",
+		"title": "Per table: no period, start outside the period, before birth, after death, end before start, end after the period, end after death",
+		"expected": [
+			[
+				"condition_occurrence",
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			[
+				"drug_exposure",
+				0,
+				0,
+				0,
+				0,
+				0,
+				146166,
+				7027
+			],
+			[
+				"procedure_occurrence",
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			[
+				"visit_occurrence",
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			]
+		],
+		"found": [
+			[
+				"condition_occurrence",
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			[
+				"drug_exposure",
+				0,
+				0,
+				0,
+				0,
+				0,
+				146166,
+				7027
+			],
+			[
+				"procedure_occurrence",
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			[
+				"visit_occurrence",
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			]
+		],
+		"status": "passed",
+		"as_expected": true
+	},
+	{
+		"id": "D6",
+		"title": "Patients without any record",
+		"expected": 9783,
+		"found": 9783,
+		"status": "known problem",
+		"as_expected": true
+	},
+	{
+		"id": "D7",
+		"title": "Patients per disease after the repair",
+		"expected": [
+			[
+				"depression",
+				35929
+			],
+			[
+				"high_blood_pressure",
+				75002
+			],
+			[
+				"lung_cancer",
+				15801
+			],
+			[
+				"multiple_sclerosis",
+				5594
+			],
+			[
+				"type_2_diabetes",
+				68945
+			]
+		],
+		"found": [
+			[
+				"depression",
+				35929
+			],
+			[
+				"high_blood_pressure",
+				75002
+			],
+			[
+				"lung_cancer",
+				15801
+			],
+			[
+				"multiple_sclerosis",
+				5594
+			],
+			[
+				"type_2_diabetes",
+				68945
+			]
+		],
+		"status": "passed",
+		"as_expected": true
+	},
+	{
+		"id": "D8",
+		"title": "Codes by rule against codes by OMOP parent: disease, by rule, by parent, in both",
+		"expected": [
+			[
+				"high_blood_pressure",
+				4,
+				4,
+				4
+			],
+			[
+				"multiple_sclerosis",
+				1,
+				1,
+				1
+			]
+		],
+		"found": [
+			[
+				"high_blood_pressure",
+				4,
+				4,
+				4
+			],
+			[
+				"multiple_sclerosis",
+				1,
+				1,
+				1
+			]
+		],
+		"status": "passed",
+		"as_expected": true
+	},
+	{
+		"id": "D9",
+		"title": "Codes per list found in the vocabulary, different codes, ingredients found",
+		"expected": [
+			[
+				"alzheimers_disease",
+				1
+			],
+			[
+				"breast_cancer",
+				13
+			],
+			[
+				"chronic_lung_disease",
+				13
+			],
+			[
+				"depression",
+				17
+			],
+			[
+				"different codes",
+				166
+			],
+			[
+				"heart_attack_stay",
+				41
+			],
+			[
+				"heart_failure",
+				19
+			],
+			[
+				"heart_failure_stay",
+				19
+			],
+			[
+				"high_blood_pressure",
+				4
+			],
+			[
+				"hip_fracture_stay",
+				23
+			],
+			[
+				"ingredients",
+				36
+			],
+			[
+				"lung_cancer",
+				8
+			],
+			[
+				"multiple_sclerosis",
+				1
+			],
+			[
+				"osteoporosis",
+				6
+			],
+			[
+				"type_2_diabetes",
+				20
+			]
+		],
+		"found": [
+			[
+				"alzheimers_disease",
+				1
+			],
+			[
+				"breast_cancer",
+				13
+			],
+			[
+				"chronic_lung_disease",
+				13
+			],
+			[
+				"depression",
+				17
+			],
+			[
+				"different codes",
+				166
+			],
+			[
+				"heart_attack_stay",
+				41
+			],
+			[
+				"heart_failure",
+				19
+			],
+			[
+				"heart_failure_stay",
+				19
+			],
+			[
+				"high_blood_pressure",
+				4
+			],
+			[
+				"hip_fracture_stay",
+				23
+			],
+			[
+				"ingredients",
+				36
+			],
+			[
+				"lung_cancer",
+				8
+			],
+			[
+				"multiple_sclerosis",
+				1
+			],
+			[
+				"osteoporosis",
+				6
+			],
+			[
+				"type_2_diabetes",
+				20
+			]
+		],
+		"status": "passed",
+		"as_expected": true
+	},
+	{
+		"id": "D10",
+		"title": "Share of drug rows given during a visit that lead to an ingredient, %",
+		"expected": 84.2,
+		"found": 84.2,
+		"status": "passed",
+		"as_expected": true
+	},
+	{
+		"id": "D11",
+		"title": "Exact copies in condition_occurrence (all columns but the row ID), %",
+		"expected": 19.1,
+		"found": 19.1,
+		"status": "known problem",
+		"as_expected": true
+	},
+	{
+		"id": "D12",
+		"title": "Hospital stays: rows, patients",
+		"expected": [
+			[
+				56990,
+				32320
+			]
+		],
+		"found": [
+			[
+				56990,
+				32320
+			]
+		],
+		"status": "passed",
+		"as_expected": true
+	},
+	{
+		"id": "D13",
+		"title": "Death dates on day 1 of the month, %",
+		"expected": 100.0,
+		"found": 100.0,
+		"status": "known problem",
+		"as_expected": true
+	},
+	{
+		"id": "D13",
+		"title": "Deaths whose date is not the end of the observation period",
+		"expected": 0,
+		"found": 0,
+		"status": "passed",
+		"as_expected": true
+	},
+	{
+		"id": "D14",
+		"title": "Unclear hospital rows of misplaced codes, left out",
+		"expected": 114601,
+		"found": 114601,
+		"status": "known problem",
+		"as_expected": true
+	},
+	{
+		"id": "D15",
+		"title": "Hospital stays per quarter: quarter, stays, rate per 100 patient-years",
+		"expected": "Falls during 2010",
+		"found": [
+			[
+				"2008 Q1",
+				4631,
+				40.3
+			],
+			[
+				"2008 Q2",
+				6265,
+				32.4
+			],
+			[
+				"2008 Q3",
+				6254,
+				30.1
+			],
+			[
+				"2008 Q4",
+				5975,
+				28.0
+			],
+			[
+				"2009 Q1",
+				5763,
+				27.3
+			],
+			[
+				"2009 Q2",
+				5596,
+				26.1
+			],
+			[
+				"2009 Q3",
+				5276,
+				24.3
+			],
+			[
+				"2009 Q4",
+				5002,
+				23.1
+			],
+			[
+				"2010 Q1",
+				4377,
+				21.0
+			],
+			[
+				"2010 Q2",
+				3807,
+				19.1
+			],
+			[
+				"2010 Q3",
+				2656,
+				15.7
+			],
+			[
+				"2010 Q4",
+				1066,
+				11.3
+			]
+		],
+		"status": "known problem",
+		"as_expected": null
+	},
+	{
+		"id": "D16",
+		"title": "Women among patients with prostate cancer (185), %",
+		"expected": 56.1,
+		"found": 56.1,
+		"status": "known problem",
+		"as_expected": true
+	},
+	{
+		"id": "D17",
+		"title": "Type 2 diabetes among metformin users and among other drug users, %",
+		"expected": [
+			[
+				78.3,
+				76.8
+			]
+		],
+		"found": [
+			[
+				78.3,
+				76.8
+			]
+		],
+		"status": "known problem",
+		"as_expected": true
+	},
+	{
+		"id": "D19",
+		"title": "Hospital diagnosis rows with a stay code and no hospital stay to link to: list, rows without a stay, all rows, %",
+		"expected": "Not measured yet: count and share",
+		"found": [
+			[
+				"heart_attack_stay",
+				0,
+				2539,
+				0.0
+			],
+			[
+				"heart_failure_stay",
+				0,
+				15746,
+				0.0
+			],
+			[
+				"hip_fracture_stay",
+				0,
+				1157,
+				0.0
+			]
+		],
+		"status": "known problem",
+		"as_expected": null
+	},
+	{
+		"id": "D18",
+		"title": "Reference pair: disease, used either drug, R4, F2, F3, F4, first stays with F2 to F5 on",
+		"expected": [
+			[
+				"type_2_diabetes",
+				29718,
+				29352,
+				19742,
+				9859,
+				7308,
+				1246
+			],
+			[
+				"multiple_sclerosis",
+				212,
+				212,
+				188,
+				104,
+				81,
+				15
+			],
+			[
+				"lung_cancer",
+				1421,
+				1393,
+				974,
+				863,
+				693,
+				154
+			],
+			[
+				"high_blood_pressure",
+				44508,
+				42062,
+				26919,
+				10003,
+				7772,
+				1177
+			],
+			[
+				"depression",
+				13250,
+				13246,
+				7310,
+				4913,
+				3453,
+				567
+			]
+		],
+		"found": [
+			[
+				"type_2_diabetes",
+				29718,
+				29352,
+				19742,
+				9859,
+				7308,
+				1246
+			],
+			[
+				"multiple_sclerosis",
+				212,
+				212,
+				188,
+				104,
+				81,
+				15
+			],
+			[
+				"lung_cancer",
+				1421,
+				1393,
+				974,
+				863,
+				693,
+				154
+			],
+			[
+				"high_blood_pressure",
+				44508,
+				42062,
+				26919,
+				10003,
+				7772,
+				1177
+			],
+			[
+				"depression",
+				13250,
+				13246,
+				7310,
+				4913,
+				3453,
+				567
+			]
+		],
+		"status": "passed",
+		"as_expected": true
+	},
+	{
+		"id": "Format",
+		"title": "Block files read back: problems with the layout",
+		"expected": [],
+		"found": [],
+		"status": "passed",
+		"as_expected": true
+	},
+	{
+		"id": "Size",
+		"title": "Bytes per file, stored and compressed for download; site total at most 100 MB",
+		"expected": 100000000,
+		"found": [
+			[
+				"depression.json",
+				2463061,
+				711712
+			],
+			[
+				"high_blood_pressure.json",
+				6183055,
+				1705542
+			],
+			[
+				"lung_cancer.json",
+				373321,
+				116550
+			],
+			[
+				"multiple_sclerosis.json",
+				24366,
+				7780
+			],
+			[
+				"type_2_diabetes.json",
+				3851789,
+				1068315
+			],
+			[
+				"site total",
+				12902040,
+				null
+			]
+		],
+		"status": "passed",
+		"as_expected": true
+	}
+]
