@@ -15,6 +15,7 @@
 		"hospital_stay": {
 			"in_list": "First hospital stay",
 			"outcome": "hospital stay",
+			"outcomes": "hospital stays",
 			"number_title": "Hospital stays",
 			"number_note": "first stay only",
 			"rate_title": "Stays per 100 patient-years",
@@ -24,6 +25,7 @@
 		"death": {
 			"in_list": "Death",
 			"outcome": "death",
+			"outcomes": "deaths",
 			"number_title": "Deaths",
 			"number_note": "during follow-up",
 			"rate_title": "Deaths per 100 patient-years",
@@ -68,6 +70,23 @@
 		"no_hazard_ratio": "No hazard ratio: too few outcomes",
 		"no_clear_difference": "No clear difference",
 		"outcome_sooner": "[B] group: [outcome] sooner",
-		"outcome_later": "[B] group: [outcome] later"
+		"outcome_later": "[B] group: [outcome] later",
+		"distribution": {
+			"menu_name": "Data shown",
+			"tip": "How the patients of each drug are spread. Switching a filter shows the data it acts on.",
+			"side_axis": "% of each drug's patients",
+			"columns": ["Patients", "%"],
+			"entries": {
+				"F1": {"title": "Drug started first", "categories": ["[A]", "[B]"]},
+				"F2": {"title": "First diagnosis, before or after the first dose", "categories": ["More than 365 days before", "0 to 365 days before", "1 to 365 days after", "More than 365 days after"]},
+				"F3": {"title": "Days of records before the first dose", "categories": ["Under 90", "90 to 179", "180 to 364", "365 or more"]},
+				"F4": {"title": "[outcomes] in the [history_days] days before the first dose", "categories": ["0", "1", "2", "3 or more"]},
+				"F5": {"title": "Days followed", "categories": ["0 to 90", "91 to 180", "181 to 365", "More than 365"]},
+				"F6": {"title": "Age at the first dose", "categories": ["Under 65", "65-69", "70-74", "75-79", "80-84", "85 and over"]},
+				"F7": {"title": "Sex", "categories": ["Women", "Men"]},
+				"F8": {"title": "Half-year of the first dose", "categories": ["Jan-Jun 2008", "Jul-Dec 2008", "Jan-Jun 2009", "Jul-Dec 2009", "Jan-Jun 2010", "Jul-Dec 2010"]},
+				"F10": {"title": "Half-year in which follow-up ends", "categories": ["Jan-Jun 2008", "Jul-Dec 2008", "Jan-Jun 2009", "Jul-Dec 2009", "Jan-Jun 2010", "Jul-Dec 2010"]}
+			}
+		}
 	}
 }

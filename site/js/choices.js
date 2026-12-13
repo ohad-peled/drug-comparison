@@ -59,9 +59,14 @@ function keepRangeInOrder(form, changed, [first_name, last_name]) {
 	}
 }
 
+/** The filter that a switch or a value belongs to; nothing for the other choices. */
+export function findFilter(control_name) {
+	return FILTERS.find(({id, setting_names}) => id === control_name || setting_names.includes(control_name));
+}
+
 /** After a change by the visitor: a filter switched off goes back to its standard value, choosing a value switches its filter on, and a range never runs backwards. */
 export function followChange(form, changed, study) {
-	const filter = FILTERS.find(({id, setting_names}) => id === changed.name || setting_names.includes(changed.name));
+	const filter = findFilter(changed.name);
 	if (filter?.id === changed.name && !changed.checked) {
 		writeFilter(form, filter, false, study);
 	}

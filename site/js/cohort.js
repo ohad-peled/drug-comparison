@@ -28,6 +28,13 @@ function gatherFacts(blocks, patient, pair, outcome) {
 	return facts;
 }
 
+/** A function that gives the facts of one patient for the chosen pair and outcome. */
+export function prepareFacts(blocks, study, settings) {
+	const pair = [settings.drug_a, settings.drug_b].map(drug_id => study.drugs.findIndex(drug => drug.id === drug_id));
+	const outcome = OUTCOMES[settings.outcome];
+	return patient => gatherFacts(blocks, patient, pair, outcome);
+}
+
 /** Follow one patient from the day after day 0 to the first outcome or the last possible day (R5 to R8), and give the group (F1). */
 function followPatient(facts, steps, settings) {
 	const last_day = steps.filter(step => step.lastDay).reduce((day, step) => Math.min(day, step.lastDay(facts, settings)), Math.min(facts.last_record_day, facts.death_day));
@@ -52,12 +59,12 @@ function describePatient(facts, steps, study, settings) {
 
 /** One row per patient of the disease file: the number of the step that removed the patient (0 = kept), group (0 = A, 1 = B), weight, day 0, follow-up and outcome. */
 export function buildCohort(blocks, study, settings) {
-	const pair = [settings.drug_a, settings.drug_b].map(drug_id => study.drugs.findIndex(drug => drug.id === drug_id));
+	const factsOf = prepareFacts(blocks, study, settings);
 	const steps = DESIGN_STEPS.map((step, position) => ({...step, number: position + 1})).filter(step => step.isOn(settings));
 	const cohort = createTable(blocks.patients);
 	const columns = Object.entries(cohort);
 	for (let patient = 0; patient < blocks.patients; patient += 1) {
-		const row = describePatient(gatherFacts(blocks, patient, pair, OUTCOMES[settings.outcome]), steps, study, settings);
+		const row = describePatient(factsOf(patient), steps, study, settings);
 		columns.forEach(([name, column]) => {
 			column[patient] = row[name];
 		});

@@ -1,4 +1,5 @@
 import {renderCurve} from './view_curve.js';
+import {renderDistribution} from './view_distribution.js';
 import {renderFunnel} from './view_funnel.js';
 import {renderHazardRatio} from './view_hazard_ratio.js';
 import {renderKeyNumbers} from './view_key_numbers.js';
@@ -7,6 +8,7 @@ import {renderKeyNumbers} from './view_key_numbers.js';
 export const PANELS = [
 	{id: 'funnel', render: renderFunnel},
 	{id: 'curve', render: renderCurve},
+	{id: 'distribution', render: renderDistribution},
 	{id: 'key_numbers', render: renderKeyNumbers},
 	{id: 'hazard_ratio', render: renderHazardRatio},
 ];

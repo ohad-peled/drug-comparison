@@ -1,4 +1,5 @@
 import {buildCohort} from './cohort.js';
+import {countDistribution} from './distribution.js';
 import {NORMAL_VALUE_95, dailyTotals, fitHazardRatio, rateOf, ratioInterval, sum, survivalCurve} from './statistics.js';
 import {DESIGN_STEPS} from './steps.js';
 
@@ -32,7 +33,7 @@ function countTogether([group_a, group_b]) {
 	return Object.fromEntries(Object.keys(group_a).map(name => [name, group_a[name] + group_b[name]]));
 }
 
-/** The only entry point for results: everything the page shows for one disease file, one study and one set of choices (architecture 4.4). */
+/** The only entry point for results: everything the page shows for one disease file, one study and one set of choices (architecture 4.4). The distribution graph is counted only for the entry asked for, because the page shows one at a time. */
 export function analyse(blocks, study, settings) {
 	const cohort = buildCohort(blocks, study, settings);
 	const rows = listKeptRows(cohort);
@@ -46,5 +47,6 @@ export function analyse(blocks, study, settings) {
 		curve: {followed: totals.followed, survival: [0, 1].map(group => survivalCurve(totals.followed[group], totals.outcomes[group]))},
 		hazard_ratio: fit && {...fit, ...ratioInterval(fit, NORMAL_VALUE_95)},
 		moved_count: sum(rows.is_moved),
+		distribution: entry_id => countDistribution(blocks, study, settings, cohort, entry_id),
 	};
 }

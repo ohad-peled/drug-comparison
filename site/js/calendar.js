@@ -12,7 +12,8 @@ function dateOfDay(day) {
 	return new Date(STUDY_START + day * MILLISECONDS_PER_DAY);
 }
 
-function countStartsReached(starts, value) {
+/** The number of the group that a value falls in: how many group starts it has reached. */
+export function countStartsReached(starts, value) {
 	return starts.filter(start => start <= value).length;
 }
 

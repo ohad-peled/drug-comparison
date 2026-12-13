@@ -1,6 +1,6 @@
 import {analyse} from './analysis.js';
 import {loadBlocks} from './blocks.js';
-import {followChange, isQuestionComplete, readSettings, refreshControls, switchAllOff, switchOnRecommended, writeStandardHistory} from './choices.js';
+import {findFilter, followChange, isQuestionComplete, readSettings, refreshControls, switchAllOff, switchOnRecommended, writeStandardHistory} from './choices.js';
 import {startCurvePointer} from './curve_pointer.js';
 import {PANELS} from './panels.js';
 import {startTips} from './tip.js';
@@ -14,6 +14,7 @@ const form = find('#choices');
 const [texts, {diseases}] = await Promise.all(['texts.json', 'studies.json'].map(async url => (await fetch(url)).json()));
 let disease = {study: NO_STUDY, blocks: null};
 let shown = null;
+let distribution_entry = '';
 
 function showMessage(text) {
 	find('#message').textContent = text;
@@ -39,7 +40,7 @@ function refreshPage() {
 		return;
 	}
 	const result = analyse(blocks, study, settings);
-	drawResults(result, settings, words);
+	drawResults(result, {...settings, distribution_entry}, words);
 	showMessage(result.together.patients === 0 ? texts.frame.nobody_left : '');
 }
 
@@ -77,8 +78,14 @@ form.addEventListener('change', ({target}) => {
 		openDisease();
 	} else {
 		followChange(form, target, disease.study);
+		distribution_entry = findFilter(target.name)?.id ?? distribution_entry;
 		refreshPage();
 	}
+});
+find('#distribution').addEventListener('change', ({target}) => {
+	distribution_entry = target.value;
+	refreshPage();
+	find('#distribution select').focus();
 });
 Object.entries(BUTTONS).forEach(([id, act]) => find(`#${id}`).addEventListener('click', () => {
 	act();

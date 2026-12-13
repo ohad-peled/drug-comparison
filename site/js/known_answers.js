@@ -11,7 +11,16 @@ const round = (value, decimals) => Number(value.toFixed(decimals));
 const listRates = ({groups, together}, decimals) => [...groups, together].map(({rate}) => round(rate, decimals));
 const listRatio = ({hazard_ratio}, decimals) => hazard_ratio && [hazard_ratio.estimate, hazard_ratio.lower, hazard_ratio.upper].map(value => round(value, decimals));
 
-/** What a known answer can ask of a result, at the number of decimals of study_specs section 5. */
+function pickCounts(patients, expected_rows) {
+	return expected_rows.map((row, group) => row.map((value, category) => value === null ? null : patients[group][category]));
+}
+
+/** The patients of each drug in the categories of the distribution graph where the expected answer gives a number; null where it gives none. */
+function pickDistribution({distribution}, expected) {
+	return Object.fromEntries(Object.entries(expected).map(([entry_id, expected_rows]) => [entry_id, pickCounts(distribution(entry_id).patients, expected_rows)]));
+}
+
+/** What a known answer can ask of a result, at the number of decimals of study_specs section 5. A measure may look at the shape of the expected answer. */
 const MEASURES = {
 	left_after_steps: result => result.funnel.map(step => step.left),
 	patients: result => result.groups.map(group => group.patients),
@@ -25,6 +34,7 @@ const MEASURES = {
 	hazard_ratio: result => listRatio(result, 2),
 	hazard_ratio_4_decimals: result => listRatio(result, 4),
 	moved_count: result => result.moved_count,
+	distribution_patients: pickDistribution,
 };
 
 async function fetchJson(url) {
@@ -47,7 +57,7 @@ function analyseRecommended(blocks, study, question, changes) {
 
 function testStudy(id, blocks, study, {title, question, changes, expected}) {
 	const result = analyseRecommended(blocks, study, question, changes);
-	const found = Object.fromEntries(Object.keys(expected).map(name => [name, MEASURES[name](result)]));
+	const found = Object.fromEntries(Object.keys(expected).map(name => [name, MEASURES[name](result, expected[name])]));
 	return judge(id, title, expected, found);
 }
 
@@ -94,13 +104,17 @@ function measureSpeed(blocks, study, question) {
 	return {id: 'Speed', title: `Calculation time on this device, ${study.label}, every filter off`, expected: 'at most 1000 ms', found, status: 'reported', as_expected: null};
 }
 
+function testAnswers(id, answers, blocks, study) {
+	return answers.filter(answer => answer.question.disease === study.id).map(answer => testStudy(id, blocks, study, answer));
+}
+
 /** The tests on the published tables, one disease file at a time. */
-async function testFullData({full_data, parts_of_the_whole, speed_question}) {
+async function testFullData({full_data, distribution, parts_of_the_whole, speed_question}) {
 	const {diseases} = await fetchJson('studies.json');
 	const results = [];
 	for (const study of diseases) {
 		const blocks = await loadBlocks(`tables/${study.id}.json`);
-		results.push(testReferencePair(blocks, study), ...full_data.filter(answer => answer.question.disease === study.id).map(answer => testStudy('T10', blocks, study, answer)));
+		results.push(testReferencePair(blocks, study), ...testAnswers('T10', full_data, blocks, study), ...testAnswers('T13', distribution, blocks, study));
 		results.push(...study.id === parts_of_the_whole.question.disease ? testPartsOfTheWhole(blocks, study, parts_of_the_whole) : []);
 		results.push(...study.id === speed_question.disease ? [measureSpeed(blocks, study, speed_question)] : []);
 	}

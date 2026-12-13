@@ -29,9 +29,15 @@ function isWithin(value, lowest, highest) {
 	return lowest <= value && value <= highest;
 }
 
-function hasEarlierOutcome(facts, settings, study) {
-	const history_days = settings.history_days || study.standard_history_days;
-	return facts.outcome_days.some(day => isWithin(day, facts.day_zero - history_days, facts.day_zero));
+/** The days before day 0 that F4 looks at: those of F3, or the standard of the disease while F3 is off. */
+export function earlierOutcomeDays(settings, study) {
+	return settings.history_days || study.standard_history_days;
+}
+
+/** The outcomes that F4 looks at: from day 0 minus those days up to day 0, both included. */
+export function countEarlierOutcomes(facts, settings, study) {
+	const history_days = earlierOutcomeDays(settings, study);
+	return facts.outcome_days.filter(day => isWithin(day, facts.day_zero - history_days, facts.day_zero)).length;
 }
 
 /** The rules and filters of study_specs 2.1 and 2.6 in their fixed order. setting_names: the settings of a filter that a visitor can switch. keeps: does the patient stay in the study. lastDay: the last day on which the patient can be followed. */
@@ -43,7 +49,7 @@ export const DESIGN_STEPS = [
 	{id: 'F7', setting_names: ['sex'], isOn: settings => settings.sex !== 'both', keeps: (facts, settings) => facts.is_woman === Number(settings.sex === 'women')},
 	{id: 'F2', setting_names: ['diagnosis_first'], isOn: settings => settings.diagnosis_first, keeps: facts => facts.first_diagnosis_day <= facts.day_zero},
 	{id: 'F3', setting_names: ['history_days'], isOn: settings => settings.history_days > 0, keeps: (facts, settings) => facts.day_zero - facts.first_record_day >= settings.history_days},
-	{id: 'F4', setting_names: ['no_earlier_outcome'], isOn: settings => settings.no_earlier_outcome && OUTCOMES[settings.outcome].can_happen_before, keeps: (facts, settings, study) => !hasEarlierOutcome(facts, settings, study)},
+	{id: 'F4', setting_names: ['no_earlier_outcome'], isOn: settings => settings.no_earlier_outcome && OUTCOMES[settings.outcome].can_happen_before, keeps: (facts, settings, study) => countEarlierOutcomes(facts, settings, study) === 0},
 	{id: 'F10', setting_names: ['stop_in_june_2010'], isOn: settings => settings.stop_in_june_2010, keeps: facts => facts.day_zero <= END_OF_JUNE_2010, lastDay: () => END_OF_JUNE_2010},
 	{id: 'F5', setting_names: ['follow_up_days'], isOn: settings => settings.follow_up_days > 0, lastDay: (facts, settings) => facts.day_zero + settings.follow_up_days},
 	{id: 'F1', setting_names: ['group_by_first_drug'], isOn: settings => settings.group_by_first_drug},
