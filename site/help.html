@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+	<meta charset='utf-8'>
+	<meta name='viewport' content='width=device-width'>
+	<title>Drug comparison</title>
+	<link rel='icon' href='data:,'>
+	<link rel='stylesheet' href='style.css'>
+</head>
+<body>
+	<header>
+		<h1>Drug comparison</h1>
+		<nav><a href='index.html'>Analysis</a><a href='validation.html'>Validation</a><a href='help.html' aria-current='page'>Help</a></nav>
+	</header>
+	<main class='reading'>
+		<section class='panel'>
+			<p class='sentence'>Compares two drugs for the same disease: in which group does the outcome come sooner?</p>
+			<ol>
+				<li>Choose a disease, two drugs and an outcome. Drug A is the one you compare with, drug B the one you ask about.</li>
+				<li>Read the warnings. "Fix" switches on the filter that solves the problem.</li>
+				<li>Switch filters on or off. All results follow at once.</li>
+				<li>Read the hazard ratio together with its interval and the number of patients.</li>
+			</ol>
+		</section>
+		<section class='panel'>
+			<dl>
+				<dt>Hazard ratio</dt><dd>How fast group B has the outcome compared with group A. 1 = equally fast, 2 = twice as fast.</dd>
+				<dt>95% interval</dt><dd>The hazard ratios that fit the data. If 1 is among them, there is no clear difference.</dd>
+				<dt>Patient-year</dt><dd>One patient followed for one year.</dd>
+				<dt>Rate</dt><dd>Outcomes per 100 patient-years.</dd>
+			</dl>
+		</section>
+	</main>
+</body>
+</html>
