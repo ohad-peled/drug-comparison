@@ -1,8 +1,12 @@
 import {formatCount, formatRate} from './format.js';
 import {capitalize} from './wording.js';
 
+export function renderNumber(title, number, note) {
+	return `<h2>${title}</h2><p class='number'>${number}</p><p class='note'>${note}</p>`;
+}
+
 function renderCard(title, number, note) {
-	return `<div class='card'><h2>${title}</h2><p class='number'>${number}</p><p class='note'>${note}</p></div>`;
+	return `<div class='card'>${renderNumber(title, number, note)}</div>`;
 }
 
 export function renderKeyNumbers({groups, together}, settings, words) {
