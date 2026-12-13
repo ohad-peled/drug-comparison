@@ -1,0 +1,129 @@
+{
+	"format": 1,
+	"code_pattern_rule": "Regular expression on ICD-9-CM codes with the dot removed (study_specs 2.3)",
+	"conditions": [
+		{"id": "heart_failure", "label": "Heart failure", "icd9_code_pattern": "428.*"},
+		{"id": "chronic_lung_disease", "label": "Chronic lung disease", "icd9_code_pattern": "(491.*|492.*|496)"},
+		{"id": "osteoporosis", "label": "Osteoporosis", "icd9_code_pattern": "7330.*"},
+		{"id": "alzheimers_disease", "label": "Alzheimer's disease", "icd9_code_pattern": "3310"},
+		{"id": "breast_cancer", "label": "Breast cancer", "icd9_code_pattern": "17[45].*"}
+	],
+	"stay_codes": [
+		{"id": "heart_failure_stay", "label": "Stay with heart failure", "flag": 1, "icd9_code_pattern": "428.*"},
+		{"id": "heart_attack_stay", "label": "Stay with heart attack", "flag": 2, "icd9_code_pattern": "410.*"},
+		{"id": "hip_fracture_stay", "label": "Stay with hip fracture", "flag": 4, "icd9_code_pattern": "820.*"}
+	],
+	"diseases": [
+		{
+			"id": "type_2_diabetes",
+			"label": "Type 2 diabetes",
+			"icd9_code_pattern": "250.[02]",
+			"standard_history_days": 365,
+			"drugs": [
+				{"id": "metformin", "label": "metformin", "ingredient_concept_id": 1503297},
+				{"id": "glyburide", "label": "glyburide", "ingredient_concept_id": 1559684},
+				{"id": "glipizide", "label": "glipizide", "ingredient_concept_id": 1560171},
+				{"id": "chlorpropamide", "label": "chlorpropamide", "ingredient_concept_id": 1594973},
+				{"id": "glimepiride", "label": "glimepiride", "ingredient_concept_id": 1597756},
+				{"id": "tolazamide", "label": "tolazamide", "ingredient_concept_id": 1502809},
+				{"id": "rosiglitazone", "label": "rosiglitazone", "ingredient_concept_id": 1547504},
+				{"id": "pioglitazone", "label": "pioglitazone", "ingredient_concept_id": 1525215}
+			],
+			"checks": {
+				"patients_with_diagnosis": 68945,
+				"universe_patients": 36090,
+				"reference_pair": ["metformin", "glipizide"],
+				"reference_funnel": [29718, 29352, 19742, 9859, 7308],
+				"reference_first_stays": 1246
+			}
+		},
+		{
+			"id": "multiple_sclerosis",
+			"label": "Multiple sclerosis",
+			"icd9_code_pattern": "340",
+			"standard_history_days": 365,
+			"drugs": [
+				{"id": "interferon_beta_1a", "label": "interferon beta-1a", "ingredient_concept_id": 722424},
+				{"id": "natalizumab", "label": "natalizumab", "ingredient_concept_id": 735843},
+				{"id": "mitoxantrone", "label": "mitoxantrone", "ingredient_concept_id": 1309188},
+				{"id": "glatiramer", "label": "glatiramer", "ingredient_concept_id": 751889}
+			],
+			"checks": {
+				"patients_with_diagnosis": 5594,
+				"universe_patients": 263,
+				"reference_pair": ["interferon_beta_1a", "natalizumab"],
+				"reference_funnel": [212, 212, 188, 104, 81],
+				"reference_first_stays": 15
+			}
+		},
+		{
+			"id": "lung_cancer",
+			"label": "Lung cancer",
+			"icd9_code_pattern": "162.*",
+			"standard_history_days": 180,
+			"drugs": [
+				{"id": "carboplatin", "label": "carboplatin", "ingredient_concept_id": 1344905},
+				{"id": "paclitaxel", "label": "paclitaxel", "ingredient_concept_id": 1378382},
+				{"id": "bevacizumab", "label": "bevacizumab", "ingredient_concept_id": 1397141},
+				{"id": "gemcitabine", "label": "gemcitabine", "ingredient_concept_id": 1314924},
+				{"id": "etoposide", "label": "etoposide", "ingredient_concept_id": 1350504},
+				{"id": "docetaxel", "label": "docetaxel", "ingredient_concept_id": 1315942},
+				{"id": "cyclophosphamide", "label": "cyclophosphamide", "ingredient_concept_id": 1310317},
+				{"id": "cisplatin", "label": "cisplatin", "ingredient_concept_id": 1397599}
+			],
+			"checks": {
+				"patients_with_diagnosis": 15801,
+				"universe_patients": 3903,
+				"reference_pair": ["paclitaxel", "gemcitabine"],
+				"reference_funnel": [1421, 1393, 974, 863, 693],
+				"reference_first_stays": 154
+			}
+		},
+		{
+			"id": "high_blood_pressure",
+			"label": "High blood pressure",
+			"icd9_code_pattern": "401.*",
+			"standard_history_days": 365,
+			"drugs": [
+				{"id": "lisinopril", "label": "lisinopril", "ingredient_concept_id": 1308216},
+				{"id": "propranolol", "label": "propranolol", "ingredient_concept_id": 1353766},
+				{"id": "furosemide", "label": "furosemide", "ingredient_concept_id": 956874},
+				{"id": "hydrochlorothiazide", "label": "hydrochlorothiazide", "ingredient_concept_id": 974166},
+				{"id": "diltiazem", "label": "diltiazem", "ingredient_concept_id": 1328165},
+				{"id": "metoprolol", "label": "metoprolol", "ingredient_concept_id": 1307046},
+				{"id": "atenolol", "label": "atenolol", "ingredient_concept_id": 1314002},
+				{"id": "amlodipine", "label": "amlodipine", "ingredient_concept_id": 1332418}
+			],
+			"checks": {
+				"patients_with_diagnosis": 75002,
+				"universe_patients": 52631,
+				"reference_pair": ["lisinopril", "hydrochlorothiazide"],
+				"reference_funnel": [44508, 42062, 26919, 10003, 7772],
+				"reference_first_stays": 1177
+			}
+		},
+		{
+			"id": "depression",
+			"label": "Depression",
+			"icd9_code_pattern": "(311|296[23].*)",
+			"standard_history_days": 365,
+			"drugs": [
+				{"id": "amitriptyline", "label": "amitriptyline", "ingredient_concept_id": 710062},
+				{"id": "fluoxetine", "label": "fluoxetine", "ingredient_concept_id": 755695},
+				{"id": "bupropion", "label": "bupropion", "ingredient_concept_id": 750982},
+				{"id": "doxepin", "label": "doxepin", "ingredient_concept_id": 738156},
+				{"id": "sertraline", "label": "sertraline", "ingredient_concept_id": 739138},
+				{"id": "trazodone", "label": "trazodone", "ingredient_concept_id": 703547},
+				{"id": "citalopram", "label": "citalopram", "ingredient_concept_id": 797617},
+				{"id": "venlafaxine", "label": "venlafaxine", "ingredient_concept_id": 743670}
+			],
+			"checks": {
+				"patients_with_diagnosis": 35929,
+				"universe_patients": 22491,
+				"reference_pair": ["fluoxetine", "bupropion"],
+				"reference_funnel": [13250, 13246, 7310, 4913, 3453],
+				"reference_first_stays": 567
+			}
+		}
+	]
+}
