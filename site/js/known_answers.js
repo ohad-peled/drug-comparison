@@ -69,7 +69,7 @@ function testStudy(id, blocks, study, {title, question, changes, expected}) {
 function testHazardRatio({id, title, groups, days, has_outcome, expected, decimals}) {
 	const fit = fitHazardRatio(dailyTotals(groups, days, has_outcome, groups.map(() => 1)));
 	const {estimate, lower, upper} = ratioInterval(fit, NORMAL_VALUE_95);
-	return judge(id, title, expected, [estimate, fit.standard_error, lower, upper].slice(0, expected.length).map((value, position) => round(value, decimals[position])));
+	return judge(id, title, expected, [estimate, fit.standard_error, lower, upper, fit.log_ratio].slice(0, expected.length).map((value, position) => round(value, decimals[position])));
 }
 
 function testCurve({days, has_outcome, shown_days, expected}) {

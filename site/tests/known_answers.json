@@ -20,7 +20,8 @@
 	],
 	"hazard_ratios": [
 		{"id": "T3", "title": "Hazard ratio, standard error, 95% interval", "groups": [1, 0, 1, 0], "days": [1, 2, 3, 3], "has_outcome": [1, 1, 0, 0], "expected": [1.41421, 1.4355, 0.0848, 23.57], "decimals": [5, 5, 4, 2]},
-		{"id": "T4", "title": "Three outcomes on the same day: hazard ratio, standard error", "groups": [1, 1, 0, 0], "days": [1, 1, 1, 2], "has_outcome": [1, 1, 1, 0], "expected": [2, 1.22474], "decimals": [5, 5]}
+		{"id": "T4", "title": "Three outcomes on the same day: hazard ratio, standard error", "groups": [1, 1, 0, 0], "days": [1, 1, 1, 2], "has_outcome": [1, 1, 1, 0], "expected": [2, 1.22474], "decimals": [5, 5]},
+		{"id": "T15", "title": "Published leukemia study, 42 patients: the hazard ratio equals the published one (<a href='https://grodri.github.io/survival/cox'>source</a>, <a href='https://grodri.github.io/datasets/gehan.dat'>data</a>)", "groups": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "days": [1, 1, 2, 2, 3, 4, 4, 5, 5, 8, 8, 8, 8, 11, 11, 12, 12, 15, 17, 22, 23, 6, 6, 6, 7, 10, 13, 16, 22, 23, 6, 9, 10, 11, 17, 19, 20, 25, 32, 32, 34, 35], "has_outcome": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "expected": [0.2210887, 0.4096, 0.0991, 0.4934, -1.5091914], "decimals": [7, 4, 4, 4, 7]}
 	],
 	"curve": {"days": [10, 20, 20, 30, 40], "has_outcome": [1, 0, 1, 1, 0], "shown_days": [0, 10, 20, 30, 40], "expected": {"followed": [5, 5, 4, 2, 1], "share": [1, 0.8, 0.6, 0.3, 0.3]}},
 	"full_data": [
