@@ -1,11 +1,15 @@
 import {analyse} from './analysis.js';
 import {loadBlocks} from './blocks.js';
 import {ageGroupOf, ageOnDay, dayOfDate} from './calendar.js';
-import {NORMAL_VALUE_95, dailyTotals, fitHazardRatio, ratioInterval, survivalCurve} from './statistics.js';
+import {NORMAL_VALUE_95, dailyTotals, fitHazardRatio, ratioInterval, sum, survivalCurve} from './statistics.js';
 import {SETTINGS_OFF, recommendedSettings} from './steps.js';
+
+const SPEED_REPEATS = 20;
+const COUNTS = ['patients', 'outcomes', 'follow_up_days'];
 
 const round = (value, decimals) => Number(value.toFixed(decimals));
 const listRates = ({groups, together}, decimals) => [...groups, together].map(({rate}) => round(rate, decimals));
+const listRatio = ({hazard_ratio}, decimals) => hazard_ratio && [hazard_ratio.estimate, hazard_ratio.lower, hazard_ratio.upper].map(value => round(value, decimals));
 
 /** What a known answer can ask of a result, at the number of decimals of study_specs section 5. */
 const MEASURES = {
@@ -13,8 +17,13 @@ const MEASURES = {
 	patients: result => result.groups.map(group => group.patients),
 	outcomes: result => result.groups.map(group => group.outcomes),
 	follow_up_days: result => result.groups.map(group => group.follow_up_days),
+	patients_together: result => result.together.patients,
+	outcomes_together: result => result.together.outcomes,
+	rates_1_decimal: result => listRates(result, 1),
 	rates_2_decimals: result => listRates(result, 2),
-	hazard_ratio: ({hazard_ratio}) => hazard_ratio && [hazard_ratio.estimate, hazard_ratio.lower, hazard_ratio.upper].map(value => round(value, 2)),
+	rate_together_1_decimal: result => round(result.together.rate, 1),
+	hazard_ratio: result => listRatio(result, 2),
+	hazard_ratio_4_decimals: result => listRatio(result, 4),
 	moved_count: result => result.moved_count,
 };
 
@@ -32,8 +41,12 @@ function testAge({id, birth, day_zero, expected}) {
 	return judge(id, `Born ${birth}, day 0 on ${day_zero}: age and age group (0 = under 65, 1 = 65-69)`, expected, {age, age_group: ageGroupOf(age)});
 }
 
-function testStudy(id, blocks, study, question, {title, changes, expected}) {
-	const result = analyse(blocks, study, {...SETTINGS_OFF, ...recommendedSettings(study), ...question, ...changes});
+function analyseRecommended(blocks, study, question, changes) {
+	return analyse(blocks, study, {...SETTINGS_OFF, ...recommendedSettings(study), ...question, ...changes});
+}
+
+function testStudy(id, blocks, study, {title, question, changes, expected}) {
+	const result = analyseRecommended(blocks, study, question, changes);
 	const found = Object.fromEntries(Object.keys(expected).map(name => [name, MEASURES[name](result)]));
 	return judge(id, title, expected, found);
 }
@@ -53,7 +66,45 @@ function testCurve({days, has_outcome, shown_days, expected}) {
 async function testExamplePatients({example_study, example_patients}) {
 	const blocks = await loadBlocks('tests/t2_patients.json');
 	const question = {drug_a: 'drug_a', drug_b: 'drug_b', outcome: 'hospital_stay'};
-	return example_patients.map(answer => testStudy('T2', blocks, example_study, question, {...answer, title: `18 patients: ${answer.title}`}));
+	return example_patients.map(answer => testStudy('T2', blocks, example_study, {...answer, question}));
+}
+
+/** The funnel of the reference pair, counted again here from the same numbers that the pipeline checks (D18). */
+function testReferencePair(blocks, study) {
+	const {reference_pair: [drug_a, drug_b], reference_funnel, reference_first_stays} = study.checks;
+	const expected = {left_after_steps: reference_funnel, outcomes_together: reference_first_stays};
+	return testStudy('D18', blocks, study, {title: `${study.label}, ${drug_a} and ${drug_b}: patients after each step, first hospital stays`, question: {drug_a, drug_b, outcome: 'hospital_stay'}, changes: {}, expected});
+}
+
+function testPartsOfTheWhole(blocks, study, {question, groupings}) {
+	const listCounts = changes => COUNTS.map(name => analyseRecommended(blocks, study, question, changes).together[name]);
+	return groupings.map(({title, changes}) => {
+		const parts = changes.map(listCounts);
+		return judge('T10', `${title} give all patients, outcomes and days`, listCounts({}), COUNTS.map((_, position) => sum(parts.map(counts => counts[position]))));
+	});
+}
+
+function measureSpeed(blocks, study, question) {
+	const times = Array.from({length: SPEED_REPEATS}, () => {
+		const start = performance.now();
+		analyse(blocks, study, {...SETTINGS_OFF, ...question});
+		return performance.now() - start;
+	}).sort((first, second) => first - second);
+	const found = {middle_ms: round(times[SPEED_REPEATS / 2], 0), slowest_ms: round(times[SPEED_REPEATS - 1], 0)};
+	return {id: 'Speed', title: `Calculation time on this device, ${study.label}, every filter off`, expected: 'at most 1000 ms', found, status: 'reported', as_expected: null};
+}
+
+/** The tests on the published tables, one disease file at a time. */
+async function testFullData({full_data, parts_of_the_whole, speed_question}) {
+	const {diseases} = await fetchJson('studies.json');
+	const results = [];
+	for (const study of diseases) {
+		const blocks = await loadBlocks(`tables/${study.id}.json`);
+		results.push(testReferencePair(blocks, study), ...full_data.filter(answer => answer.question.disease === study.id).map(answer => testStudy('T10', blocks, study, answer)));
+		results.push(...study.id === parts_of_the_whole.question.disease ? testPartsOfTheWhole(blocks, study, parts_of_the_whole) : []);
+		results.push(...study.id === speed_question.disease ? [measureSpeed(blocks, study, speed_question)] : []);
+	}
+	return results;
 }
 
 /** Run every known-answer test of study_specs section 5 on the code that the tool uses; one result per line, in the form of checks.json. */
@@ -64,6 +115,7 @@ export async function runKnownAnswerTests() {
 		...await testExamplePatients(answers),
 		...answers.hazard_ratios.map(testHazardRatio),
 		testCurve(answers.curve),
+		...await testFullData(answers),
 		...answers.not_built.map(test => ({...test, expected: null, found: null, status: 'not built', as_expected: null})),
 	];
 }
