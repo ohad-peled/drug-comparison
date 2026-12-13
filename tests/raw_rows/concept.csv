@@ -1,0 +1,11 @@
+concept_id,concept_name,domain_id,vocabulary_id,concept_class_id,standard_concept,concept_code
+1,Diabetes mellitus without complication type II,Condition,ICD9CM,5-dig billing code,,250.00
+2,Diabetes mellitus without complication type I,Condition,ICD9CM,5-dig billing code,,250.01
+3,Diabetes mellitus without complication type II uncontrolled,Condition,ICD9CM,5-dig billing code,,250.02
+4,Multiple sclerosis,Condition,ICD9CM,3-dig billing code,,340
+5,Unspecified essential hypertension,Condition,ICD9CM,4-dig billing code,,401.9
+1503297,metformin,Drug,RxNorm,Ingredient,S,6809
+1560171,glipizide,Drug,RxNorm,Ingredient,S,4821
+1547504,rosiglitazone,Drug,RxNorm,Ingredient,S,84108
+9001,metformin 500 MG Oral Tablet,Drug,RxNorm,Clinical Drug,S,9001
+9002,glipizide 5 MG and metformin 500 MG Oral Tablet,Drug,RxNorm,Clinical Drug,S,9002

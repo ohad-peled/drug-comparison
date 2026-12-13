@@ -1,0 +1,4 @@
+procedure_occurrence_id,person_id,procedure_date,procedure_type_concept_id,procedure_source_value
+1,4,2008-03-01,38000269,340
+2,5,2008-03-01,38000251,340
+3,6,2008-03-01,38000269,4019
