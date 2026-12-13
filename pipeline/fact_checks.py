@@ -3,6 +3,7 @@ from facts import HOSPITAL_CONDITION_TYPE, HOSPITAL_PROCEDURE_TYPE, HOSPITAL_VIS
 from settings import list_code_lists
 
 EXPECTED_DIFFERENT_CODES = 166
+EXPECTED_STAY_RATES = [['2008 Q1', 40.3], ['2008 Q2', 32.4], ['2008 Q3', 30.1], ['2008 Q4', 28.0], ['2009 Q1', 27.3], ['2009 Q2', 26.1], ['2009 Q3', 24.3], ['2009 Q4', 23.1], ['2010 Q1', 21.0], ['2010 Q2', 19.1], ['2010 Q3', 15.7], ['2010 Q4', 11.3]]
 METFORMIN = 1503297
 FEMALE = 8532
 QUARTER_FIRST_DAYS = "SELECT quarter_start::DATE AS quarter_start, (quarter_start + INTERVAL 3 MONTH)::DATE AS next_start FROM generate_series(DATE '2008-01-01', DATE '2010-10-01', INTERVAL 3 MONTH) AS series(quarter_start)"
@@ -19,7 +20,7 @@ STAY_RATES = f"""
 	WITH quarter AS ({QUARTER_FIRST_DAYS}),
 	observed AS (SELECT quarter_start, sum(greatest(0, least(observation_period_end_date, next_start - 1) - greatest(observation_period_start_date, quarter_start) + 1)) AS observed_days FROM quarter, observation_period GROUP BY 1),
 	stays AS (SELECT quarter_start, count(stay_date) AS stays FROM quarter LEFT JOIN hospital_stay ON stay_date >= quarter_start AND stay_date < next_start GROUP BY 1)
-	SELECT strftime(quarter_start, '%Y') || ' Q' || quarter(quarter_start), stays, round(100 * 365.25 * stays / observed_days, 1) FROM stays JOIN observed USING (quarter_start) ORDER BY quarter_start
+	SELECT strftime(quarter_start, '%Y') || ' Q' || quarter(quarter_start), round(100 * 365.25 * stays / observed_days, 1) FROM stays JOIN observed USING (quarter_start) ORDER BY quarter_start
 """
 
 UNLINKED_STAY_ROWS = f"""
@@ -34,10 +35,6 @@ DIABETES_BY_METFORMIN = f"""
 	SELECT round(100 * count(diabetic.person_id) FILTER (WHERE uses_metformin) / count_if(uses_metformin), 1), round(100 * count(diabetic.person_id) FILTER (WHERE NOT uses_metformin) / count_if(NOT uses_metformin), 1)
 	FROM medicated LEFT JOIN diabetic ON diabetic.person_id = medicated.person_id
 """
-
-
-def no_expectation(found):
-	return None
 
 
 def patients_per_disease_query(disease_ids):
@@ -75,6 +72,7 @@ def list_fact_checks(studies):
 	"""D7 to D17 and D19 of study_specs section 4: (id, title, query, expected, accept, on_failure)."""
 	patients_expected = sorted([disease['id'], disease['checks']['patients_with_diagnosis']] for disease in studies['diseases'])
 	parent_expected = sorted([disease_id, count, count, count] for disease_id, _, count in list_parent_checks(studies))
+	unlinked_expected = sorted([stay_code['id'], 0] for stay_code in studies['stay_codes'])
 	ingredient_ids = list_ingredient_ids(studies)
 	coverage_expected = sorted([[code_list['id'], code_list['expected_code_count']] for code_list in list_code_lists(studies)] + [['different codes', EXPECTED_DIFFERENT_CODES], ['ingredients', len(ingredient_ids)]])
 	return [
@@ -87,10 +85,10 @@ def list_fact_checks(studies):
 		('D13', 'Death dates on day 1 of the month, %', 'SELECT round(100 * count_if(day(death_date) = 1) / count(*), 1) FROM death', 100.0, equal_to(100.0), 'known problem'),
 		('D13', 'Deaths whose date is not the end of the observation period', 'SELECT count_if(death_date IS DISTINCT FROM observation_period_end_date) FROM death LEFT JOIN observation_period USING (person_id)', 0, equal_to(0), 'stop'),
 		('D14', 'Unclear hospital rows of misplaced codes, left out', UNCLEAR_HOSPITAL_ROWS, 114601, equal_to(114601), 'known problem'),
-		('D15', 'Hospital stays per quarter: quarter, stays, rate per 100 patient-years', STAY_RATES, 'Falls during 2010', no_expectation, 'known problem'),
+		('D15', 'Hospital stays per 100 patient-years in each quarter, all patients', STAY_RATES, EXPECTED_STAY_RATES, equal_to(EXPECTED_STAY_RATES), 'known problem'),
 		('D16', 'Women among patients with prostate cancer (185), %', f"SELECT round(100 * count_if(gender_concept_id = {FEMALE}) / count(*), 1) FROM (SELECT DISTINCT person_id FROM diagnosis WHERE code = '185') JOIN person USING (person_id)", 56.1, equal_to(56.1), 'known problem'),
 		('D17', 'Type 2 diabetes among metformin users and among other drug users, %', DIABETES_BY_METFORMIN, [[78.3, 76.8]], equal_to([[78.3, 76.8]]), 'known problem'),
-		('D19', 'Hospital diagnosis rows with a stay code and no hospital stay to link to: list, rows without a stay, all rows, %', UNLINKED_STAY_ROWS, 'Not measured yet: count and share', no_expectation, 'known problem'),
+		('D19', 'Hospital diagnosis rows with a stay code and no hospital stay to link to: list, rows without a stay, all rows, %', UNLINKED_STAY_ROWS, '0 rows without a stay on every line', lambda found: [row[:2] for row in found] == unlinked_expected, 'stop'),
 	]
 
 

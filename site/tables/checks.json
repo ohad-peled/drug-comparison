@@ -140,22 +140,6 @@
 		"as_expected": true
 	},
 	{
-		"id": "T1 k",
-		"title": "Age at day 0, calculated in the browser",
-		"expected": null,
-		"found": null,
-		"status": "not built",
-		"as_expected": null
-	},
-	{
-		"id": "T1 l",
-		"title": "Age at day 0, calculated in the browser",
-		"expected": null,
-		"found": null,
-		"status": "not built",
-		"as_expected": null
-	},
-	{
 		"id": "D1",
 		"title": "Rows per table",
 		"expected": [
@@ -712,72 +696,109 @@
 	},
 	{
 		"id": "D15",
-		"title": "Hospital stays per quarter: quarter, stays, rate per 100 patient-years",
-		"expected": "Falls during 2010",
-		"found": [
+		"title": "Hospital stays per 100 patient-years in each quarter, all patients",
+		"expected": [
 			[
 				"2008 Q1",
-				4631,
 				40.3
 			],
 			[
 				"2008 Q2",
-				6265,
 				32.4
 			],
 			[
 				"2008 Q3",
-				6254,
 				30.1
 			],
 			[
 				"2008 Q4",
-				5975,
 				28.0
 			],
 			[
 				"2009 Q1",
-				5763,
 				27.3
 			],
 			[
 				"2009 Q2",
-				5596,
 				26.1
 			],
 			[
 				"2009 Q3",
-				5276,
 				24.3
 			],
 			[
 				"2009 Q4",
-				5002,
 				23.1
 			],
 			[
 				"2010 Q1",
-				4377,
 				21.0
 			],
 			[
 				"2010 Q2",
-				3807,
 				19.1
 			],
 			[
 				"2010 Q3",
-				2656,
 				15.7
 			],
 			[
 				"2010 Q4",
-				1066,
+				11.3
+			]
+		],
+		"found": [
+			[
+				"2008 Q1",
+				40.3
+			],
+			[
+				"2008 Q2",
+				32.4
+			],
+			[
+				"2008 Q3",
+				30.1
+			],
+			[
+				"2008 Q4",
+				28.0
+			],
+			[
+				"2009 Q1",
+				27.3
+			],
+			[
+				"2009 Q2",
+				26.1
+			],
+			[
+				"2009 Q3",
+				24.3
+			],
+			[
+				"2009 Q4",
+				23.1
+			],
+			[
+				"2010 Q1",
+				21.0
+			],
+			[
+				"2010 Q2",
+				19.1
+			],
+			[
+				"2010 Q3",
+				15.7
+			],
+			[
+				"2010 Q4",
 				11.3
 			]
 		],
 		"status": "known problem",
-		"as_expected": null
+		"as_expected": true
 	},
 	{
 		"id": "D16",
@@ -808,7 +829,7 @@
 	{
 		"id": "D19",
 		"title": "Hospital diagnosis rows with a stay code and no hospital stay to link to: list, rows without a stay, all rows, %",
-		"expected": "Not measured yet: count and share",
+		"expected": "0 rows without a stay on every line",
 		"found": [
 			[
 				"heart_attack_stay",
@@ -829,8 +850,8 @@
 				0.0
 			]
 		],
-		"status": "known problem",
-		"as_expected": null
+		"status": "passed",
+		"as_expected": true
 	},
 	{
 		"id": "D18",
@@ -972,7 +993,7 @@
 			],
 			[
 				"site total",
-				12902040,
+				12902308,
 				null
 			]
 		],

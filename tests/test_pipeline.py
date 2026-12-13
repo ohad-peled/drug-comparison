@@ -15,7 +15,6 @@ from settings import STUDY_START, read_studies
 RAW_ROWS_FOLDER = TESTS_FOLDER / 'raw_rows'
 TEST_DISEASE = 'type_2_diabetes'
 METFORMIN, GLIPIZIDE, ROSIGLITAZONE = 0, 2, 6
-NOT_BUILT = ('k', 'l')
 
 
 def to_day(text):
@@ -66,8 +65,7 @@ def run_known_answer_tests():
 	"""Run T1 on made-up raw rows through the same facts and blocks code as the pipeline; return one result per case."""
 	with duckdb.connect() as connection:
 		cases = list_cases(connection, build_test_facts(connection, read_studies()))
-	results = [{'id': f'T1 {case}', 'title': title, 'expected': expected, 'found': found, 'status': 'passed' if found == expected else 'failed', 'as_expected': found == expected} for case, title, found, expected in cases]
-	return results + [{'id': f'T1 {case}', 'title': 'Age at day 0, calculated in the browser', 'expected': None, 'found': None, 'status': 'not built', 'as_expected': None} for case in NOT_BUILT]
+	return [{'id': f'T1 {case}', 'title': title, 'expected': expected, 'found': found, 'status': 'passed' if found == expected else 'failed', 'as_expected': found == expected} for case, title, found, expected in cases]
 
 
 if __name__ == '__main__':

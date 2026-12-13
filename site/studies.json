@@ -65,7 +65,7 @@
 			"drugs": [
 				{"id": "carboplatin", "label": "carboplatin", "ingredient_concept_id": 1344905},
 				{"id": "paclitaxel", "label": "paclitaxel", "ingredient_concept_id": 1378382},
-				{"id": "bevacizumab", "label": "bevacizumab", "ingredient_concept_id": 1397141},
+				{"id": "bevacizumab", "label": "bevacizumab", "ingredient_concept_id": 1397141, "note": "Also used for eye disease"},
 				{"id": "gemcitabine", "label": "gemcitabine", "ingredient_concept_id": 1314924},
 				{"id": "etoposide", "label": "etoposide", "ingredient_concept_id": 1350504},
 				{"id": "docetaxel", "label": "docetaxel", "ingredient_concept_id": 1315942},
@@ -87,10 +87,10 @@
 			"standard_history_days": 365,
 			"drugs": [
 				{"id": "lisinopril", "label": "lisinopril", "ingredient_concept_id": 1308216},
-				{"id": "propranolol", "label": "propranolol", "ingredient_concept_id": 1353766},
-				{"id": "furosemide", "label": "furosemide", "ingredient_concept_id": 956874},
+				{"id": "propranolol", "label": "propranolol", "ingredient_concept_id": 1353766, "note": "Also a heart drug"},
+				{"id": "furosemide", "label": "furosemide", "ingredient_concept_id": 956874, "note": "Also a heart drug"},
 				{"id": "hydrochlorothiazide", "label": "hydrochlorothiazide", "ingredient_concept_id": 974166},
-				{"id": "diltiazem", "label": "diltiazem", "ingredient_concept_id": 1328165},
+				{"id": "diltiazem", "label": "diltiazem", "ingredient_concept_id": 1328165, "note": "Also a heart drug"},
 				{"id": "metoprolol", "label": "metoprolol", "ingredient_concept_id": 1307046},
 				{"id": "atenolol", "label": "atenolol", "ingredient_concept_id": 1314002},
 				{"id": "amlodipine", "label": "amlodipine", "ingredient_concept_id": 1332418}
@@ -110,12 +110,12 @@
 			"icd9_code_pattern": "(311|296[23].*)", "expected_code_count": 17,
 			"standard_history_days": 365,
 			"drugs": [
-				{"id": "amitriptyline", "label": "amitriptyline", "ingredient_concept_id": 710062},
+				{"id": "amitriptyline", "label": "amitriptyline", "ingredient_concept_id": 710062, "note": "Also used for pain, itching or sleep"},
 				{"id": "fluoxetine", "label": "fluoxetine", "ingredient_concept_id": 755695},
 				{"id": "bupropion", "label": "bupropion", "ingredient_concept_id": 750982},
-				{"id": "doxepin", "label": "doxepin", "ingredient_concept_id": 738156},
+				{"id": "doxepin", "label": "doxepin", "ingredient_concept_id": 738156, "note": "Also used for pain, itching or sleep"},
 				{"id": "sertraline", "label": "sertraline", "ingredient_concept_id": 739138},
-				{"id": "trazodone", "label": "trazodone", "ingredient_concept_id": 703547},
+				{"id": "trazodone", "label": "trazodone", "ingredient_concept_id": 703547, "note": "Also used for pain, itching or sleep"},
 				{"id": "citalopram", "label": "citalopram", "ingredient_concept_id": 797617},
 				{"id": "venlafaxine", "label": "venlafaxine", "ingredient_concept_id": 743670}
 			],
