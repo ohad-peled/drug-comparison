@@ -6,7 +6,7 @@
 		"outcome": "Outcome",
 		"choose": "Choose",
 		"recommended": "Recommended",
-		"recommended_tip": "Switches on the five filters a sound comparison needs first.",
+		"recommended_tip": "Switches on the recommended filters.",
 		"all_off": "All off",
 		"nothing_chosen": "Choose a disease, two drugs and an outcome.",
 		"nobody_left": "No patients left. Switch a filter off."
@@ -34,15 +34,15 @@
 		}
 	},
 	"filters": {
-		"F1": {"name": "Group by first drug", "tip": "Each patient stays with the drug started first. Otherwise [B] gets safe time that belongs to [A]."},
-		"F2": {"name": "Diagnosis first", "tip": "The diagnosis must come on or before the first dose. Otherwise people who took the drug for another reason are mixed in."},
-		"F3": {"name": "[history_days] days history", "tip": "At least [history_days] days of records before the first dose, without either drug. This keeps out long-time users."},
-		"F4": {"name": "No earlier stay", "tip": "No [outcome] in the [history_days] days before the first dose. Patients just out of hospital often go back for the old problem."},
-		"F5": {"name": "[follow_up_days] days follow-up", "tip": "Everyone is followed for at most [follow_up_days] days. Otherwise early starters are followed for years and late starters for weeks."},
-		"F6": {"name": "Age", "tip": "Keeps one age range, by age at the first dose. The answer can differ between younger and older patients."},
-		"F7": {"name": "Sex", "tip": "Keeps only women or only men. The answer can differ between them."},
-		"F8": {"name": "Start period", "tip": "Keeps patients who started in this period. Treatment habits change over time."},
-		"F10": {"name": "Stop June 2010", "tip": "Follow-up ends on 30 June 2010. Many later records are missing, and missing stays look like healthy patients."}
+		"F1": {"name": "Group by first drug", "tip": "Each patient is counted with the drug started first."},
+		"F2": {"name": "Diagnosis first", "tip": "Diagnosis on or before the first dose."},
+		"F3": {"name": "[history_days] days history", "tip": "At least [history_days] days of records before the first dose, with neither drug."},
+		"F4": {"name": "No earlier stay", "tip": "No [outcome] in the [history_days] days up to and including the first dose."},
+		"F5": {"name": "[follow_up_days] days follow-up", "tip": "Follow-up up to [follow_up_days] days."},
+		"F6": {"name": "Age", "tip": "Age at the first dose."},
+		"F7": {"name": "Sex", "tip": "Women or men only."},
+		"F8": {"name": "Start period", "tip": "Half-year of the first dose."},
+		"F10": {"name": "Stop June 2010", "tip": "Follow-up ends on 30 June 2010; later starters are left out."}
 	},
 	"filter_values": {
 		"history_days": [[90, "90"], [180, "180"], [365, "365"]],
@@ -73,7 +73,7 @@
 		"outcome_later": "[B] group: [outcome] later",
 		"distribution": {
 			"menu_name": "Data shown",
-			"tip": "How the patients of each drug are spread. Switching a filter shows the data it acts on.",
+			"tip": "Each drug&#39;s patients by the chosen data.",
 			"side_axis": "% of each drug's patients",
 			"columns": ["Patients", "%"],
 			"entries": {
