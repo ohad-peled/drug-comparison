@@ -1,23 +1,23 @@
 {
 	"format": 1,
-	"code_pattern_rule": "Regular expression on ICD-9-CM codes with the dot removed (study_specs 2.3)",
+	"code_pattern_rule": "Regular expression on ICD-9-CM codes with the dot removed (study_specs 2.3). expected_code_count = how many vocabulary codes the pattern must match (D9)",
 	"conditions": [
-		{"id": "heart_failure", "label": "Heart failure", "icd9_code_pattern": "428.*"},
-		{"id": "chronic_lung_disease", "label": "Chronic lung disease", "icd9_code_pattern": "(491.*|492.*|496)"},
-		{"id": "osteoporosis", "label": "Osteoporosis", "icd9_code_pattern": "7330.*"},
-		{"id": "alzheimers_disease", "label": "Alzheimer's disease", "icd9_code_pattern": "3310"},
-		{"id": "breast_cancer", "label": "Breast cancer", "icd9_code_pattern": "17[45].*"}
+		{"id": "heart_failure", "label": "Heart failure", "icd9_code_pattern": "428.*", "expected_code_count": 19},
+		{"id": "chronic_lung_disease", "label": "Chronic lung disease", "icd9_code_pattern": "(491.*|492.*|496)", "expected_code_count": 13},
+		{"id": "osteoporosis", "label": "Osteoporosis", "icd9_code_pattern": "7330.*", "expected_code_count": 6},
+		{"id": "alzheimers_disease", "label": "Alzheimer's disease", "icd9_code_pattern": "3310", "expected_code_count": 1},
+		{"id": "breast_cancer", "label": "Breast cancer", "icd9_code_pattern": "17[45].*", "expected_code_count": 13}
 	],
 	"stay_codes": [
-		{"id": "heart_failure_stay", "label": "Stay with heart failure", "flag": 1, "icd9_code_pattern": "428.*"},
-		{"id": "heart_attack_stay", "label": "Stay with heart attack", "flag": 2, "icd9_code_pattern": "410.*"},
-		{"id": "hip_fracture_stay", "label": "Stay with hip fracture", "flag": 4, "icd9_code_pattern": "820.*"}
+		{"id": "heart_failure_stay", "label": "Stay with heart failure", "flag": 1, "icd9_code_pattern": "428.*", "expected_code_count": 19},
+		{"id": "heart_attack_stay", "label": "Stay with heart attack", "flag": 2, "icd9_code_pattern": "410.*", "expected_code_count": 41},
+		{"id": "hip_fracture_stay", "label": "Stay with hip fracture", "flag": 4, "icd9_code_pattern": "820.*", "expected_code_count": 23}
 	],
 	"diseases": [
 		{
 			"id": "type_2_diabetes",
 			"label": "Type 2 diabetes",
-			"icd9_code_pattern": "250.[02]",
+			"icd9_code_pattern": "250.[02]", "expected_code_count": 20,
 			"standard_history_days": 365,
 			"drugs": [
 				{"id": "metformin", "label": "metformin", "ingredient_concept_id": 1503297},
@@ -40,7 +40,7 @@
 		{
 			"id": "multiple_sclerosis",
 			"label": "Multiple sclerosis",
-			"icd9_code_pattern": "340",
+			"icd9_code_pattern": "340", "expected_code_count": 1,
 			"standard_history_days": 365,
 			"drugs": [
 				{"id": "interferon_beta_1a", "label": "interferon beta-1a", "ingredient_concept_id": 722424},
@@ -50,6 +50,7 @@
 			],
 			"checks": {
 				"patients_with_diagnosis": 5594,
+				"parent_concept_id_with_same_codes": 374919,
 				"universe_patients": 263,
 				"reference_pair": ["interferon_beta_1a", "natalizumab"],
 				"reference_funnel": [212, 212, 188, 104, 81],
@@ -59,7 +60,7 @@
 		{
 			"id": "lung_cancer",
 			"label": "Lung cancer",
-			"icd9_code_pattern": "162.*",
+			"icd9_code_pattern": "162.*", "expected_code_count": 8,
 			"standard_history_days": 180,
 			"drugs": [
 				{"id": "carboplatin", "label": "carboplatin", "ingredient_concept_id": 1344905},
@@ -82,7 +83,7 @@
 		{
 			"id": "high_blood_pressure",
 			"label": "High blood pressure",
-			"icd9_code_pattern": "401.*",
+			"icd9_code_pattern": "401.*", "expected_code_count": 4,
 			"standard_history_days": 365,
 			"drugs": [
 				{"id": "lisinopril", "label": "lisinopril", "ingredient_concept_id": 1308216},
@@ -96,6 +97,7 @@
 			],
 			"checks": {
 				"patients_with_diagnosis": 75002,
+				"parent_concept_id_with_same_codes": 320128,
 				"universe_patients": 52631,
 				"reference_pair": ["lisinopril", "hydrochlorothiazide"],
 				"reference_funnel": [44508, 42062, 26919, 10003, 7772],
@@ -105,7 +107,7 @@
 		{
 			"id": "depression",
 			"label": "Depression",
-			"icd9_code_pattern": "(311|296[23].*)",
+			"icd9_code_pattern": "(311|296[23].*)", "expected_code_count": 17,
 			"standard_history_days": 365,
 			"drugs": [
 				{"id": "amitriptyline", "label": "amitriptyline", "ingredient_concept_id": 710062},
