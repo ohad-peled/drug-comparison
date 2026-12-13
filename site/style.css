@@ -50,11 +50,11 @@ select:disabled {opacity: 1; color: var(--quiet_ink); background: var(--page); b
 #message {margin: auto; font-size: 1.4rem; color: var(--quiet_ink);}
 .card, .panel {background: var(--surface); border: 1px solid var(--edge); border-radius: 0.5rem; padding: 0.5rem 0.9rem;}
 #curve:has(+ #key_numbers) {grid-column: 1 / -1;}
-#key_numbers {grid-column: span 11; display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 0.6rem; padding: 0; border: 0; background: none;}
-#hazard_ratio {grid-column: span 9; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.2rem;}
+#key_numbers {grid-column: span 14; display: grid; grid-template-columns: 1fr 1.15fr 2.4fr 1.8fr; gap: 0.6rem; padding: 0; border: 0; background: none;}
+#hazard_ratio {grid-column: span 6; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.2rem;}
 .card h2, #hazard_ratio h2 {font-weight: 400;}
 .number {font-size: 1.9rem; font-weight: 600; line-height: 1.15;}
-.sentence {font-size: 1.15rem; font-weight: 600;}
+.sentence {grid-column: 1 / -1; font-size: 0.875rem; font-weight: 600;}
 
 .panel_head {display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; margin-bottom: 0.7rem;}
 .panel_head > :first-child {flex-basis: 100%;}
@@ -95,7 +95,6 @@ select:disabled {opacity: 1; color: var(--quiet_ink); background: var(--page); b
 #funnel ol:has(li:nth-child(8)) li {padding-block: 0; margin-bottom: 0.1rem;}
 
 .ratio_graph {display: flex; flex-direction: column;}
-.ratio_graph .sentence {font-size: 0.875rem;}
 .ratio_plot {flex: 1; position: relative; margin-top: 0.2rem; border-bottom: 1px solid var(--control_edge); background: linear-gradient(var(--control_edge), var(--control_edge)) center / 1px 100% no-repeat;}
 .interval {position: absolute; top: calc(50% - 1px); border-top: 2px solid var(--ink);}
 .dot {position: absolute; top: 50%; width: 0.7rem; height: 0.7rem; transform: translate(-50%, -50%); border-radius: 50%; background: var(--ink);}

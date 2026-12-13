@@ -1,7 +1,7 @@
 import {buildCohort} from './cohort.js';
 import {countDistribution} from './distribution.js';
-import {NORMAL_VALUE_95, dailyTotals, fitHazardRatio, rateOf, ratioInterval, sum, survivalCurve} from './statistics.js';
-import {DESIGN_STEPS} from './steps.js';
+import {NORMAL_VALUE_95, dailyTotals, fitHazardRatio, rateOf, ratioInterval, relativeRisk, sum, survivalCurve} from './statistics.js';
+import {DESIGN_STEPS, relativeRiskDays} from './steps.js';
 
 function listKeptRows({removed_by, ...columns}) {
 	return Object.fromEntries(Object.entries(columns).map(([name, column]) => [name, column.filter((_, patient) => removed_by[patient] === 0)]));
@@ -40,11 +40,13 @@ export function analyse(blocks, study, settings) {
 	const counts = [0, 1].map(group => countGroup(rows, group));
 	const totals = dailyTotals(rows.group, rows.follow_up_days, rows.has_outcome, rows.weight);
 	const fit = fitHazardRatio(totals);
+	const survival = [0, 1].map(group => survivalCurve(totals.followed[group], totals.outcomes[group]));
 	return {
 		funnel: buildFunnel(cohort, settings),
 		groups: counts.map(describeCounts),
 		together: describeCounts(countTogether(counts)),
-		curve: {followed: totals.followed, survival: [0, 1].map(group => survivalCurve(totals.followed[group], totals.outcomes[group]))},
+		curve: {followed: totals.followed, survival},
+		relative_risk: relativeRisk(totals, survival, relativeRiskDays(settings)),
 		hazard_ratio: fit && {...fit, ...ratioInterval(fit, NORMAL_VALUE_95)},
 		moved_count: sum(rows.is_moved),
 		distribution: entry_id => countDistribution(blocks, study, settings, cohort, entry_id),

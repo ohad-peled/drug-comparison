@@ -71,3 +71,19 @@ export function ratioInterval({log_ratio, standard_error}, normal_value) {
 	const [estimate, lower, upper] = [0, -1, 1].map(direction => Math.exp(log_ratio + direction * normal_value * standard_error));
 	return {estimate, lower, upper};
 }
+
+/** The Greenwood standard error of the share with the outcome by one day, divided by that share, squared. */
+function relativeVariance(followed, outcomes, share, last_day) {
+	const greenwood_sum = outcomes.subarray(0, last_day + 1).reduce((total, count, day) => total + (count > 0 ? count / (followed[day] * (followed[day] - count)) : 0), 0);
+	return ((1 - share) / share) ** 2 * greenwood_sum;
+}
+
+/** The share of each group with the outcome by one day, read from the survival curves, and their ratio, group 1 against group 0, with its 95% interval (study_specs 2.8). A share is NaN when nobody of its group is followed on that day; ratio is null when it cannot be calculated. */
+export function relativeRisk({followed, outcomes}, survival, last_day) {
+	const shares = survival.map((curve, group) => followed[group][last_day] > 0 ? 1 - curve[last_day] : NaN);
+	if (!shares.every(share => share > 0 && share < 1)) {
+		return {shares, ratio: null};
+	}
+	const variances = shares.map((share, group) => relativeVariance(followed[group], outcomes[group], share, last_day));
+	return {shares, ratio: ratioInterval({log_ratio: Math.log(shares[1] / shares[0]), standard_error: Math.sqrt(sum(variances))}, NORMAL_VALUE_95)};
+}

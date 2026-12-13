@@ -1,7 +1,8 @@
 import {analyse} from './analysis.js';
 import {loadBlocks} from './blocks.js';
 import {ageGroupOf, ageOnDay, dayOfDate} from './calendar.js';
-import {NORMAL_VALUE_95, dailyTotals, fitHazardRatio, ratioInterval, sum, survivalCurve} from './statistics.js';
+import {formatRatio, formatShare} from './format.js';
+import {NORMAL_VALUE_95, dailyTotals, fitHazardRatio, ratioInterval, relativeRisk, sum, survivalCurve} from './statistics.js';
 import {SETTINGS_OFF, recommendedSettings} from './steps.js';
 
 const SPEED_REPEATS = 20;
@@ -9,7 +10,7 @@ const COUNTS = ['patients', 'outcomes', 'follow_up_days'];
 
 const round = (value, decimals) => Number(value.toFixed(decimals));
 const listRates = ({groups, together}, decimals) => [...groups, together].map(({rate}) => round(rate, decimals));
-const listRatio = ({hazard_ratio}, decimals) => hazard_ratio && [hazard_ratio.estimate, hazard_ratio.lower, hazard_ratio.upper].map(value => round(value, decimals));
+const listRatio = (ratio, decimals) => ratio && [ratio.estimate, ratio.lower, ratio.upper].map(value => round(value, decimals));
 
 function pickCounts(patients, expected_rows) {
 	return expected_rows.map((row, group) => row.map((value, category) => value === null ? null : patients[group][category]));
@@ -31,8 +32,12 @@ const MEASURES = {
 	rates_1_decimal: result => listRates(result, 1),
 	rates_2_decimals: result => listRates(result, 2),
 	rate_together_1_decimal: result => round(result.together.rate, 1),
-	hazard_ratio: result => listRatio(result, 2),
-	hazard_ratio_4_decimals: result => listRatio(result, 4),
+	hazard_ratio: ({hazard_ratio}) => listRatio(hazard_ratio, 2),
+	hazard_ratio_4_decimals: ({hazard_ratio}) => listRatio(hazard_ratio, 4),
+	shares_4_decimals: ({relative_risk}) => relative_risk.shares.map(share => round(100 * share, 4)),
+	shares_shown: ({relative_risk}) => relative_risk.shares.map(formatShare),
+	relative_risk_4_decimals: ({relative_risk}) => listRatio(relative_risk.ratio, 4),
+	relative_risk_shown: ({relative_risk: {ratio}}) => [ratio?.estimate, ratio?.lower, ratio?.upper].map(formatRatio),
 	moved_count: result => result.moved_count,
 	distribution_patients: pickDistribution,
 };
@@ -73,10 +78,17 @@ function testCurve({days, has_outcome, shown_days, expected}) {
 	return judge('T5', `Survival curve on days ${shown_days.join(', ')}: patients still followed, share without the outcome`, expected, {followed: shown_days.map(day => followed[0][day]), share: shown_days.map(day => round(share[day], 10))});
 }
 
-async function testExamplePatients({example_study, example_patients}) {
+function testRelativeRisk({title, groups, days, has_outcome, last_day, expected}) {
+	const totals = dailyTotals(groups, days, has_outcome, groups.map(() => 1));
+	const survival = [0, 1].map(group => survivalCurve(totals.followed[group], totals.outcomes[group]));
+	const {shares, ratio} = relativeRisk(totals, survival, last_day);
+	return judge('T14', title, expected, {shares: shares.map(share => round(share, 10)), relative_risk: listRatio(ratio, 4)});
+}
+
+async function testExamplePatients(id, example_study, example_patients) {
 	const blocks = await loadBlocks('tests/t2_patients.json');
 	const question = {drug_a: 'drug_a', drug_b: 'drug_b', outcome: 'hospital_stay'};
-	return example_patients.map(answer => testStudy('T2', blocks, example_study, {...answer, question}));
+	return example_patients.map(answer => testStudy(id, blocks, example_study, {...answer, question}));
 }
 
 /** The funnel of the reference pair, counted again here from the same numbers that the pipeline checks (D18). */
@@ -109,12 +121,12 @@ function testAnswers(id, answers, blocks, study) {
 }
 
 /** The tests on the published tables, one disease file at a time. */
-async function testFullData({full_data, distribution, parts_of_the_whole, speed_question}) {
+async function testFullData({full_data, distribution, relative_risk, parts_of_the_whole, speed_question}) {
 	const {diseases} = await fetchJson('studies.json');
 	const results = [];
 	for (const study of diseases) {
 		const blocks = await loadBlocks(`tables/${study.id}.json`);
-		results.push(testReferencePair(blocks, study), ...testAnswers('T10', full_data, blocks, study), ...testAnswers('T13', distribution, blocks, study));
+		results.push(testReferencePair(blocks, study), ...testAnswers('T10', full_data, blocks, study), ...testAnswers('T13', distribution, blocks, study), ...testAnswers('T14', relative_risk.full_data, blocks, study));
 		results.push(...study.id === parts_of_the_whole.question.disease ? testPartsOfTheWhole(blocks, study, parts_of_the_whole) : []);
 		results.push(...study.id === speed_question.disease ? [measureSpeed(blocks, study, speed_question)] : []);
 	}
@@ -126,9 +138,11 @@ export async function runKnownAnswerTests() {
 	const answers = await fetchJson('tests/known_answers.json');
 	return [
 		...answers.ages.map(testAge),
-		...await testExamplePatients(answers),
+		...await testExamplePatients('T2', answers.example_study, answers.example_patients),
 		...answers.hazard_ratios.map(testHazardRatio),
 		testCurve(answers.curve),
+		...answers.relative_risk.by_hand.map(testRelativeRisk),
+		...await testExamplePatients('T14', answers.example_study, answers.relative_risk.example_patients),
 		...await testFullData(answers),
 		...answers.not_built.map(test => ({...test, expected: null, found: null, status: 'not built', as_expected: null})),
 	];

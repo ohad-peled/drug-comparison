@@ -15,3 +15,8 @@ export function formatRate(value) {
 export function formatRatio(value) {
 	return formatNumber(value, 2);
 }
+
+/** A share between 0 and 1 as a percentage. */
+export function formatShare(share) {
+	return Number.isFinite(share) ? `${formatRate(100 * share)}%` : MISSING;
+}

@@ -1,5 +1,5 @@
 import {AGE_GROUP_STARTS} from './calendar.js';
-import {earlierOutcomeDays} from './steps.js';
+import {earlierOutcomeDays, relativeRiskDays} from './steps.js';
 
 /** Put values in the places of a text that are written as [name]. */
 export function fillText(text, values) {
@@ -14,7 +14,7 @@ function decapitalize(text) {
 	return text.charAt(0).toLowerCase() + text.slice(1);
 }
 
-/** The words of study_specs 2.14 for the present choices: the texts of the results, those that change with the outcome, the drug names A and B, and the days that F4 looks at. */
+/** The words of study_specs 2.14 for the present choices: the texts of the results, those that change with the outcome, the drug names A and B, the days that F4 looks at, and the period of the relative risk. */
 export function chooseWords(texts, study, settings) {
 	const nameDrug = (drug_id, label) => study.drugs.find(drug => drug.id === drug_id)?.label ?? decapitalize(label);
 	return {
@@ -25,6 +25,7 @@ export function chooseWords(texts, study, settings) {
 		A: nameDrug(settings.drug_a, texts.frame.drug_a),
 		B: nameDrug(settings.drug_b, texts.frame.drug_b),
 		history_days: earlierOutcomeDays(settings, study),
+		period: texts.results.periods[relativeRiskDays(settings)],
 	};
 }
 

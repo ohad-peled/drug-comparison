@@ -2,6 +2,7 @@ import {ageGroupOf, ageOnDay, dayOfDate, halfYearOfDay} from './calendar.js';
 import {OUTCOMES} from './outcomes.js';
 
 const END_OF_JUNE_2010 = dayOfDate('2010-06-30');
+const STANDARD_FOLLOW_UP_DAYS = 365;
 const LAST_AGE_GROUP = 5;
 const LAST_HALF_YEAR = 5;
 
@@ -22,7 +23,12 @@ export const SETTINGS_OFF = {
 
 /** The settings that the recommended design switches on (F1 to F5). */
 export function recommendedSettings(study) {
-	return {group_by_first_drug: true, diagnosis_first: true, history_days: study.standard_history_days, no_earlier_outcome: true, follow_up_days: 365};
+	return {group_by_first_drug: true, diagnosis_first: true, history_days: study.standard_history_days, no_earlier_outcome: true, follow_up_days: STANDARD_FOLLOW_UP_DAYS};
+}
+
+/** The days of the relative risk: those of F5, or the standard while F5 is off. */
+export function relativeRiskDays(settings) {
+	return settings.follow_up_days || STANDARD_FOLLOW_UP_DAYS;
 }
 
 function isWithin(value, lowest, highest) {
