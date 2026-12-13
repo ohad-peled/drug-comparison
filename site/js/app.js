@@ -1,6 +1,6 @@
 import {analyse} from './analysis.js';
 import {loadBlocks} from './blocks.js';
-import {findFilter, followChange, isQuestionComplete, readSettings, refreshControls, switchAllOff, switchOnRecommended, writeStandardHistory} from './choices.js';
+import {findFilter, followChange, isQuestionComplete, readSettings, refreshControls, switchAllOff, writeStandardHistory} from './choices.js';
 import {startCurvePointer} from './curve_pointer.js';
 import {PANELS} from './panels.js';
 import {startTips} from './tip.js';
@@ -64,11 +64,6 @@ async function openDisease() {
 	}
 }
 
-const BUTTONS = {
-	recommended: () => switchOnRecommended(form, disease.study),
-	all_off: () => switchAllOff(form, disease.study),
-};
-
 find('#question').innerHTML = renderQuestion(diseases, texts);
 find('#filters').innerHTML = renderFilters(texts);
 find('#results').innerHTML = PANELS.map(({id}) => `<section id='${id}' class='panel'></section>`).join('');
@@ -87,10 +82,6 @@ find('#distribution').addEventListener('change', ({target}) => {
 	refreshPage();
 	find('#distribution select').focus();
 });
-Object.entries(BUTTONS).forEach(([id, act]) => find(`#${id}`).addEventListener('click', () => {
-	act();
-	refreshPage();
-}));
 startTips();
 startCurvePointer(find('#curve'), () => shown);
 refreshPage();

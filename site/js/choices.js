@@ -36,12 +36,6 @@ function writeFilter(form, {id, setting_names}, is_on, study) {
 	});
 }
 
-/** Switch on F1 to F5 with the standard values of the disease; the other filters stay as they are. */
-export function switchOnRecommended(form, study) {
-	const recommended_names = Object.keys(recommendedSettings(study));
-	FILTERS.filter(filter => filter.setting_names.every(name => recommended_names.includes(name))).forEach(filter => writeFilter(form, filter, true, study));
-}
-
 export function switchAllOff(form, study) {
 	FILTERS.forEach(filter => writeFilter(form, filter, false, study));
 }

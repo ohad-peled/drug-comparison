@@ -28,9 +28,7 @@ nav a {padding: 0.55rem 0.75rem; color: var(--ink); text-decoration: none; borde
 nav a:hover {border-color: var(--edge);}
 nav a[aria-current] {border-color: var(--accent); font-weight: 600;}
 
-select, button {font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--control_edge); border-radius: 0.4rem; padding: 0.3rem 0.5rem;}
-button {cursor: pointer;}
-button:hover {background: var(--accent_surface);}
+select {font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--control_edge); border-radius: 0.4rem; padding: 0.3rem 0.5rem;}
 select:disabled {opacity: 1; color: var(--quiet_ink); background: var(--page); border-color: var(--edge);}
 
 .dashboard {display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 0.6rem; padding: 0.6rem 1.25rem;}
@@ -41,9 +39,6 @@ select:disabled {opacity: 1; color: var(--quiet_ink); background: var(--page); b
 .choice select {display: block; width: 100%; font-size: 1rem; color: var(--ink);}
 
 #filters {display: flex; flex-wrap: wrap; align-content: start; gap: 0.5rem;}
-.buttons {flex-basis: 100%;}
-#recommended {background: var(--accent); border-color: var(--accent); color: #FFFFFF;}
-#recommended:hover {background: #243B53;}
 .filter {display: flex; align-items: center; gap: 0.35rem; padding: 0.1rem 0.4rem; background: var(--surface); border: 1px solid var(--edge); border-radius: 0.4rem;}
 .filter label {display: flex; align-items: center; gap: 0.35rem; cursor: pointer; padding: 0.2rem 0;}
 .filter input {width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--accent);}

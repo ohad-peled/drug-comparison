@@ -36,10 +36,6 @@ function renderFilter(filter_id, {name}, filter_values) {
 	return `<div class='filter'><label><input type='checkbox' name='${filter_id}' aria-describedby='tip'>${label}</label>${values_after}</div>`;
 }
 
-export function renderFilters({frame, filters, filter_values}) {
-	return `<div class='buttons'>
-			<button type='button' id='recommended' data-tip='${frame.recommended_tip}'>${frame.recommended}</button>
-			<button type='button' id='all_off'>${frame.all_off}</button>
-		</div>
-		${Object.entries(filters).map(([filter_id, filter]) => renderFilter(filter_id, filter, filter_values)).join('')}`;
+export function renderFilters({filters, filter_values}) {
+	return Object.entries(filters).map(([filter_id, filter]) => renderFilter(filter_id, filter, filter_values)).join('');
 }

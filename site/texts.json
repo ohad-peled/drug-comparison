@@ -5,21 +5,18 @@
 		"drug_b": "Drug B",
 		"outcome": "Outcome",
 		"choose": "Choose",
-		"recommended": "Recommended",
-		"recommended_tip": "Switches on the recommended filters.",
-		"all_off": "All off",
 		"nothing_chosen": "Choose a disease, two drugs and an outcome.",
 		"nobody_left": "No patients left. Switch a filter off."
 	},
 	"outcomes": {
 		"hospital_stay": {
-			"in_list": "First hospital stay",
-			"outcome": "hospital stay",
-			"outcomes": "hospital stays",
-			"number_title": "Hospital stays",
-			"number_note": "first stay only",
-			"rate_title": "Stays per 100 patient-years",
-			"curve_title": "Patients without a hospital stay",
+			"in_list": "First hospitalization",
+			"outcome": "hospitalization",
+			"outcomes": "hospitalizations",
+			"number_title": "Hospitalizations",
+			"number_note": "first only",
+			"rate_title": "Hospitalizations per 100 patient-years",
+			"curve_title": "Patients without a hospitalization",
 			"locked_filters": []
 		},
 		"death": {
@@ -35,14 +32,14 @@
 	},
 	"filters": {
 		"F1": {"name": "Group by first drug", "tip": "Each patient is counted with the drug started first."},
-		"F2": {"name": "Diagnosis first", "tip": "Diagnosis on or before the first dose."},
-		"F3": {"name": "[history_days] days history", "tip": "At least [history_days] days of records before the first dose, with neither drug."},
-		"F4": {"name": "No earlier stay", "tip": "No [outcome] in the [history_days] days up to and including the first dose."},
+		"F2": {"name": "Diagnosis first", "tip": "Diagnosis on or before first dose."},
+		"F3": {"name": "[history_days] days history", "tip": "At least [history_days] days of records before first dose."},
+		"F4": {"name": "No earlier hospitalization", "tip": "No [outcome] in the [history_days] days up to first dose."},
 		"F5": {"name": "[follow_up_days] days follow-up", "tip": "Follow-up up to [follow_up_days] days."},
-		"F6": {"name": "Age", "tip": "Age at the first dose."},
+		"F6": {"name": "Age", "tip": "Age at first dose."},
 		"F7": {"name": "Sex", "tip": "Women or men only."},
-		"F8": {"name": "Start period", "tip": "Half-year of the first dose."},
-		"F10": {"name": "Stop June 2010", "tip": "Follow-up ends on 30 June 2010; later starters are left out."}
+		"F8": {"name": "Start period", "tip": "Half-year of first dose."},
+		"F10": {"name": "Stop June 2010", "tip": "Follow-up ends on 30 June 2010."}
 	},
 	"filter_values": {
 		"history_days": [[90, "90"], [180, "180"], [365, "365"]],
