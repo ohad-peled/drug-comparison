@@ -82,7 +82,6 @@
 		{"id": "T2", "title": "Every stay counted, Stop at other drug, Two diagnosis dates"},
 		{"id": "T6", "title": "Robust standard error"},
 		{"id": "T7", "title": "Matching"},
-		{"id": "T9", "title": "Warnings"},
 		{"id": "T11", "title": "Risk at a fixed day"},
 		{"id": "T12", "title": "Time to another listed drug"},
 		{"id": "T13", "title": "d. Distribution graph with matching: equal weighted percentages"}

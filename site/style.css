@@ -18,11 +18,11 @@
 [hidden] {display: none !important;}
 h1 {font-size: 1.25rem; font-weight: 600; flex: 1;}
 h2 {font-size: 1rem; font-weight: 600;}
-ol, dl {padding: 0; list-style: none;}
+ol {padding: 0; list-style: none;}
 :focus-visible {outline: 3px solid #1A6FB5; outline-offset: 2px;}
 .note {color: var(--quiet_ink); font-size: 0.875rem;}
 
-header {display: flex; align-items: center; padding: 0 1.25rem; background: var(--surface); border-bottom: 1px solid var(--edge);}
+header {display: flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; background: var(--surface); border-bottom: 1px solid var(--edge);}
 nav {display: flex; gap: 0.5rem;}
 nav a {padding: 0.55rem 0.75rem; color: var(--ink); text-decoration: none; border-bottom: 3px solid transparent;}
 nav a:hover {border-color: var(--edge);}
@@ -113,10 +113,3 @@ select:disabled {opacity: 1; color: var(--quiet_ink); background: var(--page); b
 #tip td {padding-left: 1rem; text-align: right;}
 #tip .line_a {stroke: #6CBCEB;}
 #tip .line_b {stroke: #FF9F5A;}
-
-.reading {max-width: 60rem; margin: 0 auto; padding: 1.25rem; display: grid; gap: 1rem; font-size: 1.1rem;}
-.reading .panel {padding: 1.25rem 1.5rem;}
-.reading ol {list-style: disc; padding-left: 1.3rem;}
-.reading li {margin-top: 0.6rem;}
-.reading dt {font-weight: 600;}
-.reading dd + dt {margin-top: 0.75rem;}
