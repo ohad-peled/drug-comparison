@@ -84,7 +84,16 @@ function forbidSameDrug(form) {
 	});
 }
 
-/** Bring the form in line with the choices: no drug twice, filters that the outcome fixes are grey, and the question marks speak about the present drugs and days. */
+/** The text shown when the element is pointed at; an empty text shows nothing. */
+function writeTip(element, text) {
+	if (text) {
+		element.dataset.tip = text;
+	} else {
+		delete element.dataset.tip;
+	}
+}
+
+/** Bring the form in line with the choices: no drug twice, filters that the outcome makes useless are grey without any text, and the text of each filter speaks about the present drugs and days. */
 export function refreshControls(form, words) {
 	const values = {...words, history_days: form.elements.history_days.value, follow_up_days: form.elements.follow_up_days.value};
 	forbidSameDrug(form);
@@ -92,10 +101,8 @@ export function refreshControls(form, words) {
 		form.elements[name].disabled = form.elements.disease.value === '';
 	});
 	FILTERS.forEach(({id}) => {
-		const {name, tip} = words.filters[id];
-		const question_mark = form.querySelector(`#help_${id}`);
-		form.elements[id].disabled = id in words.locked_filters;
-		question_mark.dataset.tip = words.locked_filters[id] ?? capitalize(fillText(tip, values));
-		question_mark.ariaLabel = `${fillText(name, values)}: ${question_mark.dataset.tip}`;
+		const is_locked = words.locked_filters.includes(id);
+		form.elements[id].disabled = is_locked;
+		writeTip(form.elements[id].closest('.filter'), is_locked ? '' : capitalize(fillText(words.filters[id].tip, values)));
 	});
 }

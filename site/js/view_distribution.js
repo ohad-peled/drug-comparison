@@ -8,7 +8,7 @@ const MOST_GRID_STEPS = 4;
 
 /** The entry shown: the chosen one, or the first while nothing is chosen yet or the chosen one is grey (study_specs 2.15). */
 function chooseEntry(entry_ids, distribution_entry, locked_filters) {
-	return entry_ids.includes(distribution_entry) && !(distribution_entry in locked_filters) ? distribution_entry : entry_ids[0];
+	return entry_ids.includes(distribution_entry) && !locked_filters.includes(distribution_entry) ? distribution_entry : entry_ids[0];
 }
 
 /** Per drug the share of its patients in each category, in percent, from the weights so that matching applies (G3). A drug without patients gets no number. */
@@ -30,16 +30,16 @@ function toTop(percentage, lines) {
 	return 100 * (lines.at(-1) - percentage) / lines.at(-1);
 }
 
-function renderOption(entry_id, title, shown_entry, locked_note) {
-	return `<option value='${entry_id}'${entry_id === shown_entry ? ' selected' : ''}${locked_note ? ` disabled title='${locked_note}'` : ''}>${title}</option>`;
+function renderOption(entry_id, title, shown_entry, is_locked) {
+	return `<option value='${entry_id}'${entry_id === shown_entry ? ' selected' : ''}${is_locked ? ' disabled' : ''}>${title}</option>`;
 }
 
 function renderHead(entry_ids, shown_entry, words, values) {
 	const {menu_name, tip, side_axis, entries} = words.distribution;
-	const options = entry_ids.map(entry_id => renderOption(entry_id, capitalize(fillText(entries[entry_id].title, values)), shown_entry, words.locked_filters[entry_id]));
+	const options = entry_ids.map(entry_id => renderOption(entry_id, capitalize(fillText(entries[entry_id].title, values)), shown_entry, words.locked_filters.includes(entry_id)));
 	const legend = [values.A, values.B].map((drug, group) => `<span><span class='swatch bar_${GROUPS[group]}'></span>${drug}</span>`);
 	return `<div class='panel_head'>
-			<h2><select aria-label='${menu_name}'>${options.join('')}</select><button type='button' class='question_mark' data-tip='${tip}' aria-label='${tip}'>?</button></h2>
+			<h2><select aria-label='${menu_name}' aria-describedby='tip' data-tip='${tip}'>${options.join('')}</select></h2>
 			<p class='note'>${side_axis}</p><p class='legend'>${legend.join('')}</p>
 		</div>`;
 }

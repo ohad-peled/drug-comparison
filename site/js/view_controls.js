@@ -33,7 +33,7 @@ function renderFilter(filter_id, {name}, filter_values) {
 	const values = setting_names.map(setting_name => renderValue(setting_name, plain_name, filter_values));
 	const label = name === plain_name ? name : name.replace(/\[\w+\]/, values[0]);
 	const values_after = name === plain_name && values.length > 0 ? `<span class='values'>${values.join(' - ')}</span>` : '';
-	return `<div class='filter'><label><input type='checkbox' name='${filter_id}'>${label}</label>${values_after}<button type='button' class='question_mark' id='help_${filter_id}'>?</button></div>`;
+	return `<div class='filter'><label><input type='checkbox' name='${filter_id}' aria-describedby='tip'>${label}</label>${values_after}</div>`;
 }
 
 export function renderFilters({frame, filters, filter_values}) {

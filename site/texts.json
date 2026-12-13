@@ -20,7 +20,7 @@
 			"number_note": "first stay only",
 			"rate_title": "Stays per 100 patient-years",
 			"curve_title": "Patients without a hospital stay",
-			"locked_filters": {}
+			"locked_filters": []
 		},
 		"death": {
 			"in_list": "Death",
@@ -30,7 +30,7 @@
 			"number_note": "during follow-up",
 			"rate_title": "Deaths per 100 patient-years",
 			"curve_title": "Patients alive",
-			"locked_filters": {"F4": "Not needed when the outcome is death."}
+			"locked_filters": ["F4"]
 		}
 	},
 	"filters": {
@@ -78,14 +78,14 @@
 			"columns": ["Patients", "%"],
 			"entries": {
 				"F1": {"title": "Drug started first", "categories": ["[A]", "[B]"]},
-				"F2": {"title": "First diagnosis, before or after the first dose", "categories": ["More than 365 days before", "0 to 365 days before", "1 to 365 days after", "More than 365 days after"]},
-				"F3": {"title": "Days of records before the first dose", "categories": ["Under 90", "90 to 179", "180 to 364", "365 or more"]},
-				"F4": {"title": "[outcomes] in the [history_days] days before the first dose", "categories": ["0", "1", "2", "3 or more"]},
-				"F5": {"title": "Days followed", "categories": ["0 to 90", "91 to 180", "181 to 365", "More than 365"]},
-				"F6": {"title": "Age at the first dose", "categories": ["Under 65", "65-69", "70-74", "75-79", "80-84", "85 and over"]},
+				"F2": {"title": "First diagnosis, days before or after the first dose", "categories": [">365 before", "0-365 before", "1-365 after", ">365 after"]},
+				"F3": {"title": "Days of records before the first dose", "categories": ["<90", "90-179", "180-364", "365+"]},
+				"F4": {"title": "[outcomes] in the [history_days] days before the first dose", "categories": ["0", "1", "2", "3+"]},
+				"F5": {"title": "Days followed", "categories": ["0-90", "91-180", "181-365", ">365"]},
+				"F6": {"title": "Age at the first dose", "categories": ["<65", "65-69", "70-74", "75-79", "80-84", "85+"]},
 				"F7": {"title": "Sex", "categories": ["Women", "Men"]},
-				"F8": {"title": "Half-year of the first dose", "categories": ["Jan-Jun 2008", "Jul-Dec 2008", "Jan-Jun 2009", "Jul-Dec 2009", "Jan-Jun 2010", "Jul-Dec 2010"]},
-				"F10": {"title": "Half-year in which follow-up ends", "categories": ["Jan-Jun 2008", "Jul-Dec 2008", "Jan-Jun 2009", "Jul-Dec 2009", "Jan-Jun 2010", "Jul-Dec 2010"]}
+				"F8": {"title": "Half-year of the first dose", "categories": ["Jan-Jun 08", "Jul-Dec 08", "Jan-Jun 09", "Jul-Dec 09", "Jan-Jun 10", "Jul-Dec 10"]},
+				"F10": {"title": "Half-year in which follow-up ends", "categories": ["Jan-Jun 08", "Jul-Dec 08", "Jan-Jun 09", "Jul-Dec 09", "Jan-Jun 10", "Jul-Dec 10"]}
 			}
 		}
 	}
