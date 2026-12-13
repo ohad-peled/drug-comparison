@@ -14,11 +14,10 @@ export function renderDrugOptions(study, {choose}) {
 	return renderOptions([['', choose], ...study.drugs.map(({id, label, note}) => [id, capitalize(label) + (note ? ` (${note})` : '')])]);
 }
 
-/** The four choices and the swap button. */
+/** The four choices. */
 export function renderQuestion(diseases, {frame, outcomes}) {
 	return `${renderChoice('disease', frame.disease, diseases.map(({id, label}) => [id, label]), frame.choose)}
 		${renderChoice('drug_a', frame.drug_a, [], frame.choose)}
-		<button type='button' id='swap'>${frame.swap}</button>
 		${renderChoice('drug_b', frame.drug_b, [], frame.choose)}
 		${renderChoice('outcome', frame.outcome, Object.entries(outcomes).map(([id, {in_list}]) => [id, in_list]), frame.choose)}`;
 }
@@ -38,7 +37,9 @@ function renderFilter(filter_id, {name}, filter_values) {
 }
 
 export function renderFilters({frame, filters, filter_values}) {
-	return `<button type='button' id='recommended' data-tip='${frame.recommended_tip}'>${frame.recommended}</button>
-		<button type='button' id='all_off'>${frame.all_off}</button>
+	return `<div class='buttons'>
+			<button type='button' id='recommended' data-tip='${frame.recommended_tip}'>${frame.recommended}</button>
+			<button type='button' id='all_off'>${frame.all_off}</button>
+		</div>
 		${Object.entries(filters).map(([filter_id, filter]) => renderFilter(filter_id, filter, filter_values)).join('')}`;
 }

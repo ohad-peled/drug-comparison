@@ -63,22 +63,14 @@ async function openDisease() {
 	}
 }
 
-function swapDrugs() {
-	const {drug_a, drug_b} = form.elements;
-	[...drug_a.options, ...drug_b.options].forEach(option => {
-		option.disabled = false;
-	});
-	[drug_a.value, drug_b.value] = [drug_b.value, drug_a.value];
-}
-
 const BUTTONS = {
-	swap: swapDrugs,
 	recommended: () => switchOnRecommended(form, disease.study),
 	all_off: () => switchAllOff(form, disease.study),
 };
 
 find('#question').innerHTML = renderQuestion(diseases, texts);
 find('#filters').innerHTML = renderFilters(texts);
+find('#results').innerHTML = PANELS.map(({id}) => `<section id='${id}' class='panel'></section>`).join('');
 switchAllOff(form, disease.study);
 form.addEventListener('change', ({target}) => {
 	if (target.name === 'disease') {

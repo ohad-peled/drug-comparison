@@ -1,5 +1,5 @@
 import {formatCount, formatRate} from './format.js';
-import {capitalize, fillText} from './wording.js';
+import {capitalize} from './wording.js';
 
 const GROUPS = ['a', 'b'];
 const GRID_STEPS = [1, 2, 5, 10, 20, 25];
@@ -40,12 +40,8 @@ function renderLegend(words) {
 	return `<p class='legend'>${[words.A, words.B].map((drug, group) => `<span>${renderSample(GROUPS[group])}${capitalize(drug)}</span>`).join('')}</p>`;
 }
 
-function renderAcross(days, last_day, describe) {
-	return `<div class='across'>${days.map(day => `<span style='left: ${100 * day / last_day}%'>${describe(day)}</span>`).join('')}</div>`;
-}
-
-function renderFollowed(followed, days, last_day, words) {
-	return [words.A, words.B].map((drug, group) => `<span class='row_name'>${capitalize(drug)}</span>${renderAcross(days, last_day, day => formatCount(followed[group][day] ?? 0))}`).join('');
+function renderBottomAxis(days, last_day) {
+	return `<div class='bottom_axis'>${days.map(day => `<span style='left: ${100 * day / last_day}%'>${formatCount(day)}</span>`).join('')}</div>`;
 }
 
 function renderPlot({survival, followed}, {bottom, lines}, last_day, words) {
@@ -64,13 +60,11 @@ function renderPlot({survival, followed}, {bottom, lines}, last_day, words) {
 export function renderCurve(result, settings, words) {
 	const last_day = lastAxisDay(result, settings);
 	const days = (settings.follow_up_days ? DAYS_WITH_LIMIT : DAYS_WITHOUT_LIMIT).filter(day => day <= last_day);
-	const side_axis = chooseSideAxis(result.curve);
-	return `<div class='panel_head'><h2>${words.curve_title}</h2><span class='note'>${side_axis.bottom > 0 ? fillText(words.side_axis, {percentage: side_axis.bottom}) : ''}</span>${renderLegend(words)}</div>
+	return `<div class='panel_head'><h2>${words.curve_title}</h2>${renderLegend(words)}</div>
 		<div class='curve_grid'>
-			${renderPlot(result.curve, side_axis, last_day, words)}
-			<span></span>${renderAcross(days, last_day, formatCount)}
-			<span class='note'>${words.still_followed}</span><span class='note axis_title'>${words.bottom_axis}</span>
-			${renderFollowed(result.curve.followed, days, last_day, words)}
+			${renderPlot(result.curve, chooseSideAxis(result.curve), last_day, words)}
+			${renderBottomAxis(days, last_day)}
+			<p class='note axis_title'>${words.bottom_axis}</p>
 		</div>`;
 }
 
