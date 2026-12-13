@@ -1,0 +1,34 @@
+{
+	"ages": [
+		{"id": "T1 k", "birth": "1944-03-01", "day_zero": "2009-03-01", "expected": {"age": 65, "age_group": 1}},
+		{"id": "T1 l", "birth": "1944-04-01", "day_zero": "2009-03-01", "expected": {"age": 64, "age_group": 0}}
+	],
+	"example_study": {"id": "example", "standard_history_days": 365, "drugs": [{"id": "drug_a"}, {"id": "drug_b"}]},
+	"example_patients": [
+		{"title": "Recommended design", "changes": {}, "expected": {"left_after_steps": [17, 16, 15, 14, 12], "patients": [8, 4], "outcomes": [6, 1], "follow_up_days": [1198, 610], "rates_2_decimals": [182.93, 59.88, 141.41]}},
+		{"title": "F1 off", "changes": {"group_by_first_drug": false}, "expected": {"patients": [6, 6], "outcomes": [4, 3], "follow_up_days": [711, 1097], "rates_2_decimals": [205.49, 99.89, 141.41], "moved_count": 2}},
+		{"title": "F2 off", "changes": {"diagnosis_first": false}, "expected": {"patients": [9, 4], "outcomes": [7, 1], "follow_up_days": [1259, 610]}},
+		{"title": "F3 off", "changes": {"history_days": 0}, "expected": {"patients": [8, 5], "outcomes": [6, 2], "follow_up_days": [1198, 641]}},
+		{"title": "F3 at 90 days", "changes": {"history_days": 90}, "expected": {"patients": [8, 6], "outcomes": [6, 2], "follow_up_days": [1198, 1006]}},
+		{"title": "F4 off", "changes": {"no_earlier_outcome": false}, "expected": {"patients": [9, 5], "outcomes": [7, 1], "follow_up_days": [1268, 975]}},
+		{"title": "F5 off", "changes": {"follow_up_days": 0}, "expected": {"patients": [8, 4], "outcomes": [7, 1], "follow_up_days": [1199, 610]}},
+		{"title": "F5 at 180 days: no outcome in group B, so no hazard ratio", "changes": {"follow_up_days": 180}, "expected": {"patients": [8, 4], "outcomes": [4, 0], "follow_up_days": [886, 421], "hazard_ratio": null}},
+		{"title": "F10 on", "changes": {"stop_in_june_2010": true}, "expected": {"patients": [8, 3], "outcomes": [5, 1], "follow_up_days": [1135, 549]}},
+		{"title": "Outcome death", "changes": {"outcome": "death"}, "expected": {"patients": [9, 5], "outcomes": [2, 0], "follow_up_days": [2951, 975]}},
+		{"title": "Outcome death, F1 off", "changes": {"outcome": "death", "group_by_first_drug": false}, "expected": {"patients": [5, 9], "outcomes": [1, 1], "follow_up_days": [1582, 2344]}},
+		{"title": "All filters off", "changes": {"group_by_first_drug": false, "diagnosis_first": false, "history_days": 0, "no_earlier_outcome": false, "follow_up_days": 0}, "expected": {"left_after_steps": [17, 16], "patients": [8, 8], "outcomes": [7, 4], "follow_up_days": [843, 1798]}}
+	],
+	"hazard_ratios": [
+		{"id": "T3", "title": "Hazard ratio, standard error, 95% interval", "groups": [1, 0, 1, 0], "days": [1, 2, 3, 3], "has_outcome": [1, 1, 0, 0], "expected": [1.41421, 1.4355, 0.0848, 23.57], "decimals": [5, 5, 4, 2]},
+		{"id": "T4", "title": "Three outcomes on the same day: hazard ratio, standard error", "groups": [1, 1, 0, 0], "days": [1, 1, 1, 2], "has_outcome": [1, 1, 1, 0], "expected": [2, 1.22474], "decimals": [5, 5]}
+	],
+	"curve": {"days": [10, 20, 20, 30, 40], "has_outcome": [1, 0, 1, 1, 0], "shown_days": [0, 10, 20, 30, 40], "expected": {"followed": [5, 5, 4, 2, 1], "share": [1, 0.8, 0.6, 0.3, 0.3]}},
+	"not_built": [
+		{"id": "T2", "title": "18 patients: F11, F12 and F13"},
+		{"id": "T6", "title": "Robust standard error"},
+		{"id": "T7", "title": "Matching"},
+		{"id": "T9", "title": "Warnings"},
+		{"id": "T11", "title": "Risk at a fixed day"},
+		{"id": "T12", "title": "Time to another listed drug"}
+	]
+}

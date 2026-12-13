@@ -1,0 +1,49 @@
+import {ageGroupOf, ageOnDay, dayOfDate, halfYearOfDay} from './calendar.js';
+import {OUTCOMES} from './outcomes.js';
+
+const END_OF_JUNE_2010 = dayOfDate('2010-06-30');
+const LAST_AGE_GROUP = 5;
+const LAST_HALF_YEAR = 5;
+
+/** Every filter off. A number of days that is 0 means no limit. */
+export const SETTINGS_OFF = {
+	group_by_first_drug: false,
+	diagnosis_first: false,
+	history_days: 0,
+	no_earlier_outcome: false,
+	follow_up_days: 0,
+	lowest_age_group: 0,
+	highest_age_group: LAST_AGE_GROUP,
+	sex: 'both',
+	first_half_year: 0,
+	last_half_year: LAST_HALF_YEAR,
+	stop_in_june_2010: false,
+};
+
+/** The settings that the recommended design switches on (F1 to F5). */
+export function recommendedSettings(study) {
+	return {group_by_first_drug: true, diagnosis_first: true, history_days: study.standard_history_days, no_earlier_outcome: true, follow_up_days: 365};
+}
+
+function isWithin(value, lowest, highest) {
+	return lowest <= value && value <= highest;
+}
+
+function hasEarlierOutcome(facts, settings, study) {
+	const history_days = settings.history_days || study.standard_history_days;
+	return facts.outcome_days.some(day => isWithin(day, facts.day_zero - history_days, facts.day_zero));
+}
+
+/** The rules and filters of study_specs 2.1 and 2.6 in their fixed order. keeps: does the patient stay in the study. lastDay: the last day on which the patient can be followed. */
+export const DESIGN_STEPS = [
+	{id: 'R1', isOn: () => true, keeps: facts => facts.first_diagnosis_day < Infinity && facts.day_zero < Infinity},
+	{id: 'R4', isOn: () => true, keeps: facts => facts.start_day_a !== facts.start_day_b},
+	{id: 'F8', isOn: settings => settings.first_half_year > 0 || settings.last_half_year < LAST_HALF_YEAR, keeps: (facts, settings) => isWithin(halfYearOfDay(facts.day_zero), settings.first_half_year, settings.last_half_year)},
+	{id: 'F6', isOn: settings => settings.lowest_age_group > 0 || settings.highest_age_group < LAST_AGE_GROUP, keeps: (facts, settings) => isWithin(ageGroupOf(ageOnDay(facts.birth_day, facts.day_zero)), settings.lowest_age_group, settings.highest_age_group)},
+	{id: 'F7', isOn: settings => settings.sex !== 'both', keeps: (facts, settings) => facts.is_woman === Number(settings.sex === 'women')},
+	{id: 'F2', isOn: settings => settings.diagnosis_first, keeps: facts => facts.first_diagnosis_day <= facts.day_zero},
+	{id: 'F3', isOn: settings => settings.history_days > 0, keeps: (facts, settings) => facts.day_zero - facts.first_record_day >= settings.history_days},
+	{id: 'F4', isOn: settings => settings.no_earlier_outcome && OUTCOMES[settings.outcome].can_happen_before, keeps: (facts, settings, study) => !hasEarlierOutcome(facts, settings, study)},
+	{id: 'F10', isOn: settings => settings.stop_in_june_2010, keeps: facts => facts.day_zero <= END_OF_JUNE_2010, lastDay: () => END_OF_JUNE_2010},
+	{id: 'F5', isOn: settings => settings.follow_up_days > 0, lastDay: (facts, settings) => facts.day_zero + settings.follow_up_days},
+];

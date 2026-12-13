@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+	<meta charset='utf-8'>
+	<meta name='viewport' content='width=device-width'>
+	<title>Validation</title>
+	<link rel='icon' href='data:,'>
+	<style>
+		body {font: 14px/1.5 system-ui, sans-serif; color: #1F2933; margin: 24px;}
+		table {border-collapse: collapse; width: 100%;}
+		td, th {border-bottom: 1px solid #D5D9DD; padding: 4px 12px 4px 0; text-align: left; vertical-align: top;}
+		.failed {background: #FBE3E1;}
+		.not_built {color: #5B6770;}
+	</style>
+	<script type='module' src='js/validation.js'></script>
+</head>
+<body>
+	<h1>Validation</h1>
+	<p id='totals'>Running the tests</p>
+	<table>
+		<thead><tr><th>Test</th><th>What is tested</th><th>Expected</th><th>Found</th><th>Result</th></tr></thead>
+		<tbody id='results'></tbody>
+	</table>
+</body>
+</html>
