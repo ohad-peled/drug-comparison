@@ -21,6 +21,11 @@ def read_studies():
 	return json.loads(STUDIES_PATH.read_text(encoding='utf-8'))
 
 
+def list_code_lists(studies):
+	"""Every list of diagnosis codes in the study settings: the diseases, the other conditions and the stay codes."""
+	return [code_list for group in ('diseases', 'conditions', 'stay_codes') for code_list in studies[group]]
+
+
 def open_database(database_path, read_only):
 	connection = duckdb.connect(str(database_path), read_only=read_only, config=CONNECTION_SETTINGS)
 	connection.execute('SET enable_progress_bar = false')
