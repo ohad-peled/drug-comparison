@@ -9,6 +9,7 @@ const ENTRIES = {
 	F1: {categories: 2, categoryOf: facts => Number(facts.start_day_b < facts.start_day_a)},
 	F2: {categories: 4, categoryOf: facts => countStartsReached([-365, 1, 366], facts.first_diagnosis_day - facts.day_zero)},
 	F3: {categories: 4, categoryOf: facts => countStartsReached([90, 180, 365], facts.day_zero - facts.first_record_day)},
+	F14: {categories: 3, categoryOf: facts => countStartsReached([0, 1], facts.day_zero - facts.first_other_drug_day)},
 	F4: {categories: 4, categoryOf: (facts, settings, study) => Math.min(MOST_EARLIER_OUTCOMES, countEarlierOutcomes(facts, settings, study))},
 	F5: {categories: 4, categoryOf: facts => countStartsReached([91, 181, 366], facts.follow_up_days)},
 	F6: {categories: 6, categoryOf: facts => ageGroupOf(ageOnDay(facts.birth_day, facts.day_zero))},

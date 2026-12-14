@@ -17,11 +17,12 @@ function createTable(patients) {
 	};
 }
 
-/** The facts of one patient for the chosen pair and outcome; a drug that was never used starts on day Infinity (R2, R3). */
+/** The facts of one patient for the chosen pair and outcome; a drug that was never used starts on day Infinity (R2, R3). first_other_drug_day: the first use of any listed drug outside the pair (F14). */
 function gatherFacts(blocks, patient, pair, outcome) {
 	const drug_starts = eventsOf(blocks, 'drug_start', patient);
 	const [start_day_a, start_day_b] = pair.map(drug => drug_starts.find(start => start.drug === drug)?.day ?? Infinity);
-	const facts = {start_day_a, start_day_b, day_zero: Math.min(start_day_a, start_day_b), outcome_days: outcome.listEventDays(blocks, patient)};
+	const first_other_drug_day = Math.min(...drug_starts.filter(start => !pair.includes(start.drug)).map(start => start.day));
+	const facts = {start_day_a, start_day_b, first_other_drug_day, day_zero: Math.min(start_day_a, start_day_b), outcome_days: outcome.listEventDays(blocks, patient)};
 	PATIENT_VALUES.forEach(name => {
 		facts[name] = valuesOf(blocks, name)[patient];
 	});

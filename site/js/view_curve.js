@@ -60,7 +60,7 @@ function renderPlot({survival, followed}, {bottom, lines}, last_day, words) {
 export function renderCurve(result, settings, words) {
 	const last_day = lastAxisDay(result, settings);
 	const days = (settings.follow_up_days ? DAYS_WITH_LIMIT : DAYS_WITHOUT_LIMIT).filter(day => day <= last_day);
-	return `<div class='panel_head'><h2>${words.curve_title}</h2>${renderLegend(words)}</div>
+	return `<div class='panel_head'><h2>${words.curve_title}</h2><p class='note'>${words.curve_side_axis}</p>${renderLegend(words)}</div>
 		<div class='curve_grid'>
 			${renderPlot(result.curve, chooseSideAxis(result.curve), last_day, words)}
 			${renderBottomAxis(days, last_day)}

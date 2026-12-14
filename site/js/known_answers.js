@@ -85,8 +85,9 @@ function testRelativeRisk({title, groups, days, has_outcome, last_day, expected}
 	return judge('T14', title, expected, {shares: shares.map(share => round(share, 10)), relative_risk: listRatio(ratio, 4)});
 }
 
-async function testExamplePatients(id, example_study, example_patients) {
-	const blocks = await loadBlocks('tests/t2_patients.json');
+/** Known answers on made-up patients: a file in the layout of a disease file, and the study that names its drugs. */
+async function testExamplePatients(id, {example_file, example_study}, example_patients) {
+	const blocks = await loadBlocks(example_file);
 	const question = {drug_a: 'drug_a', drug_b: 'drug_b', outcome: 'hospital_stay'};
 	return example_patients.map(answer => testStudy(id, blocks, example_study, {...answer, question}));
 }
@@ -138,11 +139,12 @@ export async function runKnownAnswerTests() {
 	const answers = await fetchJson('tests/known_answers.json');
 	return [
 		...answers.ages.map(testAge),
-		...await testExamplePatients('T2', answers.example_study, answers.example_patients),
+		...await testExamplePatients('T2', answers, answers.example_patients),
 		...answers.hazard_ratios.map(testHazardRatio),
 		testCurve(answers.curve),
 		...answers.relative_risk.by_hand.map(testRelativeRisk),
-		...await testExamplePatients('T14', answers.example_study, answers.relative_risk.example_patients),
+		...await testExamplePatients('T14', answers, answers.relative_risk.example_patients),
+		...await testExamplePatients('T16', answers.treatment_naive, answers.treatment_naive.example_patients),
 		...await testFullData(answers),
 		...answers.not_built.map(test => ({...test, expected: null, found: null, status: 'not built', as_expected: null})),
 	];

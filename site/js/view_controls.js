@@ -1,5 +1,4 @@
-import {DESIGN_STEPS, SETTINGS_OFF} from './steps.js';
-import {capitalize} from './wording.js';
+import {capitalize, plainName} from './wording.js';
 
 function renderOptions(options) {
 	return options.map(([value, label]) => `<option value='${value}'>${label}</option>`).join('');
@@ -26,14 +25,10 @@ function renderValue(setting_name, filter_name, filter_values) {
 	return `<select name='${setting_name}' aria-label='${filter_name}'>${renderOptions(filter_values[setting_name])}</select>`;
 }
 
-/** One switch. A value that is part of the name (365 days history) is chosen inside the name; other values show next to the name while the filter is on. */
+/** One tile: the switch and the name, with a menu in the place of each [setting] of the name. The menus are always shown. */
 function renderFilter(filter_id, {name}, filter_values) {
-	const setting_names = DESIGN_STEPS.find(step => step.id === filter_id).setting_names.filter(setting_name => typeof SETTINGS_OFF[setting_name] !== 'boolean');
-	const plain_name = name.replace(/\[\w+\] /, '');
-	const values = setting_names.map(setting_name => renderValue(setting_name, plain_name, filter_values));
-	const label = name === plain_name ? name : name.replace(/\[\w+\]/, values[0]);
-	const values_after = name === plain_name && values.length > 0 ? `<span class='values'>${values.join(' - ')}</span>` : '';
-	return `<div class='filter'><label><input type='checkbox' name='${filter_id}' aria-describedby='tip'>${label}</label>${values_after}</div>`;
+	const label = name.replace(/\[(\w+)\]/g, (_, setting_name) => renderValue(setting_name, plainName(name), filter_values));
+	return `<div class='filter'><label><input type='checkbox' name='${filter_id}' aria-describedby='tip'>${label}</label></div>`;
 }
 
 export function renderFilters({filters, filter_values}) {

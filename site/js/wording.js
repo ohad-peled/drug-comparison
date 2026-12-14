@@ -26,7 +26,13 @@ export function chooseWords(texts, study, settings) {
 		B: nameDrug(settings.drug_b, texts.frame.drug_b),
 		history_days: earlierOutcomeDays(settings, study),
 		period: texts.results.periods[relativeRiskDays(settings)],
+		period_name: texts.results.period_names[relativeRiskDays(settings)],
 	};
+}
+
+/** The name of a filter without its menus: the words before the first one, for example 'Age' or 'Lookback'. */
+export function plainName(name) {
+	return name.split(/:? \[/)[0];
 }
 
 function describeAges({lowest_age_group, highest_age_group}) {
@@ -46,7 +52,7 @@ function describePeriod({first_half_year, last_half_year}, {filter_values}) {
 export function describeStep(step_id, settings, words) {
 	const names = {
 		...words.rules,
-		F6: `${words.filters.F6.name} ${describeAges(settings)}`,
+		F6: `${plainName(words.filters.F6.name)} ${describeAges(settings)}`,
 		F7: words.filter_values.sex.find(([value]) => value === settings.sex)[1],
 		F8: describePeriod(settings, words),
 	};
