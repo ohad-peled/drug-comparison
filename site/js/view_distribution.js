@@ -35,12 +35,12 @@ function renderOption(entry_id, title, shown_entry, is_locked) {
 }
 
 function renderHead(entry_ids, shown_entry, words, values) {
-	const {menu_name, tip, side_axis, entries} = words.distribution;
+	const {menu_name, tip, entries} = words.distribution;
 	const options = entry_ids.map(entry_id => renderOption(entry_id, capitalize(fillText(entries[entry_id].title, values)), shown_entry, words.locked_filters.includes(entry_id)));
 	const legend = [values.A, values.B].map((drug, group) => `<span><span class='swatch bar_${GROUPS[group]}'></span>${drug}</span>`);
 	return `<div class='panel_head'>
 			<h2><select aria-label='${menu_name}' aria-describedby='tip' data-tip='${tip}'>${options.join('')}</select></h2>
-			<p class='note'>${side_axis}</p><p class='legend'>${legend.join('')}</p>
+			<p class='legend'>${legend.join('')}</p>
 		</div>`;
 }
 
@@ -66,6 +66,7 @@ export function renderDistribution({distribution}, settings, words) {
 	const categories = words.distribution.entries[shown_entry].categories.map((name, category) => renderCategory(fillText(name, values), patients.map(counts => counts[category]), shares.map(drug_shares => drug_shares[category]), lines, values, words.distribution.columns));
 	return `${renderHead(entry_ids, shown_entry, words, values)}
 		<div class='bars_grid'>
+			<p class='note side_title'>${words.distribution.side_axis}</p>
 			<div class='side_axis'>${lines.map(percentage => `<span style='top: ${toTop(percentage, lines)}%'>${percentage}%</span>`).join('')}</div>
 			<div class='bars'>
 				<svg viewBox='0 0 100 100' preserveAspectRatio='none' aria-hidden='true'>${lines.map(percentage => `<path class='grid_line' d='M0 ${toTop(percentage, lines)}H100'/>`).join('')}</svg>

@@ -17,7 +17,7 @@
 			"number_note": "first only",
 			"rate_title": "Hospitalizations per 100 patient-years",
 			"curve_title": "Time to first hospitalization",
-			"curve_side_axis": "% without hospitalization",
+			"curve_side_axis": "% of patients without hospitalization",
 			"locked_filters": []
 		},
 		"death": {
@@ -28,7 +28,7 @@
 			"number_note": "during follow-up",
 			"rate_title": "Deaths per 100 patient-years",
 			"curve_title": "Overall survival",
-			"curve_side_axis": "% alive",
+			"curve_side_axis": "% of patients alive",
 			"locked_filters": ["F4"]
 		}
 	},

@@ -64,10 +64,11 @@ select:disabled {opacity: 1; color: var(--quiet_ink); background: var(--page); b
 .line_a {stroke: var(--drug_a); stroke-width: 0.19rem;}
 .line_b {stroke: var(--drug_b); stroke-width: 0.19rem; stroke-dasharray: 0.5rem 0.3rem;}
 .grid_line {stroke: var(--edge); stroke-width: 1px;}
-.curve_grid, .bars_grid {position: relative; padding: 0 1.3rem 0 2.9rem;}
+.curve_grid, .bars_grid {position: relative; padding: 0 1.3rem 0 4.2rem;}
 .side_axis span {position: absolute; right: 0.6rem; transform: translateY(-50%); font-size: 0.875rem; color: var(--quiet_ink);}
-.plot, .side_axis, .bars svg, .bar_pair {height: clamp(14rem, 42vh, 28rem);}
-.side_axis {position: absolute; left: 0; width: 2.9rem;}
+.plot, .side_axis, .side_title, .bars svg, .bar_pair {height: clamp(14rem, 42vh, 28rem);}
+.side_axis {position: absolute; left: 1.3rem; width: 2.9rem;}
+.side_title {position: absolute; top: 0; left: 0; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; white-space: nowrap;}
 .plot {position: relative;}
 .plot svg {position: absolute; width: 100%; height: 100%; overflow: visible;}
 .day_line {position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--ink);}
