@@ -1,5 +1,5 @@
 import {formatCount, formatRate} from './format.js';
-import {capitalize} from './wording.js';
+import {GROUP_ORDER, capitalize} from './wording.js';
 
 const GROUPS = ['a', 'b'];
 const GRID_STEPS = [1, 2, 5, 10, 20, 25];
@@ -37,7 +37,8 @@ function renderSample(group) {
 }
 
 function renderLegend(words) {
-	return `<p class='legend'>${[words.A, words.B].map((drug, group) => `<span>${renderSample(GROUPS[group])}${capitalize(drug)}</span>`).join('')}</p>`;
+	const drugs = [words.A, words.B];
+	return `<p class='legend'>${GROUP_ORDER.map(group => `<span>${renderSample(GROUPS[group])}${capitalize(drugs[group])}</span>`).join('')}</p>`;
 }
 
 function renderBottomAxis(days, last_day) {
@@ -71,6 +72,7 @@ export function renderCurve(result, settings, words) {
 
 /** The exact numbers of one day, shown when the visitor points at the curve. */
 export function renderCurveDay({curve}, words, day) {
-	const rows = [words.A, words.B].map((drug, group) => `<tr><th>${renderSample(GROUPS[group])}${capitalize(drug)}</th><td>${formatRate(100 * (curve.survival[group][day] ?? curve.survival[group].at(-1)))}%</td><td>${formatCount(curve.followed[group][day] ?? 0)}</td></tr>`);
+	const drugs = [words.A, words.B];
+	const rows = GROUP_ORDER.map(group => `<tr><th>${renderSample(GROUPS[group])}${capitalize(drugs[group])}</th><td>${formatRate(100 * (curve.survival[group][day] ?? curve.survival[group].at(-1)))}%</td><td>${formatCount(curve.followed[group][day] ?? 0)}</td></tr>`);
 	return `<table><tr><th>${words.day} ${formatCount(day)}</th><td></td><td>${words.still_followed}</td></tr>${rows.join('')}</table>`;
 }

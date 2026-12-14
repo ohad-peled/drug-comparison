@@ -16,8 +16,8 @@ export function renderDrugOptions(study, {choose}) {
 /** The four choices. */
 export function renderQuestion(diseases, {frame, outcomes}) {
 	return `${renderChoice('disease', frame.disease, diseases.map(({id, label}) => [id, label]), frame.choose)}
-		${renderChoice('drug_a', frame.drug_a, [], frame.choose)}
 		${renderChoice('drug_b', frame.drug_b, [], frame.choose)}
+		${renderChoice('drug_a', frame.drug_a, [], frame.choose)}
 		${renderChoice('outcome', frame.outcome, Object.entries(outcomes).map(([id, {in_list}]) => [id, in_list]), frame.choose)}`;
 }
 

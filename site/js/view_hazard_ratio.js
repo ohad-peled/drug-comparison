@@ -1,5 +1,4 @@
-import {formatRatio} from './format.js';
-import {describeInterval, renderNumber} from './view_key_numbers.js';
+import {describeInterval, renderNumber, renderRatio} from './view_key_numbers.js';
 import {capitalize, fillText} from './wording.js';
 
 const SMALLEST_HALF_WIDTH = Math.log(2);
@@ -24,7 +23,7 @@ function renderIntervalLine({estimate, lower, upper}) {
 
 export function renderHazardRatio({hazard_ratio}, settings, words) {
 	const names = {B: words.B, A: words.A, outcome: words.outcome};
-	return `<div>${renderNumber(words.hazard_ratio, formatRatio(hazard_ratio?.estimate), describeInterval(hazard_ratio, words))}</div>
+	return `<div data-tip='${describeInterval(hazard_ratio, words)}'>${renderNumber(words.hazard_ratio, renderRatio(hazard_ratio), '')}</div>
 		<div class='ratio_graph'>
 			<div class='ratio_plot' role='img' aria-label='${capitalize(fillText(words.hazard_ratio_title, names))}'>${hazard_ratio ? renderIntervalLine(hazard_ratio) : ''}</div>
 			<p class='ratio_axis note'><span>${words.later}</span><span>1</span><span>${words.sooner}</span></p>

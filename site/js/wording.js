@@ -1,6 +1,9 @@
 import {AGE_GROUP_STARTS} from './calendar.js';
 import {earlierOutcomeDays, relativeRiskDays} from './steps.js';
 
+/** The order in which the page lists the two drug groups: the target drug (group 1) first, then the comparator drug (group 0). */
+export const GROUP_ORDER = [1, 0];
+
 /** Put values in the places of a text that are written as [name]. */
 export function fillText(text, values) {
 	return text.replace(/\[(\w+)\]/g, (_, name) => values[name]);

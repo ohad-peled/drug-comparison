@@ -1,6 +1,6 @@
 import {formatCount} from './format.js';
 import {sum} from './statistics.js';
-import {capitalize, fillText} from './wording.js';
+import {GROUP_ORDER, capitalize, fillText} from './wording.js';
 
 const GROUPS = ['a', 'b'];
 const GRID_STEPS = [1, 2, 5, 10, 20, 25];
@@ -37,7 +37,8 @@ function renderOption(entry_id, title, shown_entry, is_locked) {
 function renderHead(entry_ids, shown_entry, words, values) {
 	const {menu_name, tip, entries} = words.distribution;
 	const options = entry_ids.map(entry_id => renderOption(entry_id, capitalize(fillText(entries[entry_id].title, values)), shown_entry, words.locked_filters.includes(entry_id)));
-	const legend = [values.A, values.B].map((drug, group) => `<span><span class='swatch bar_${GROUPS[group]}'></span>${drug}</span>`);
+	const drugs = [values.A, values.B];
+	const legend = GROUP_ORDER.map(group => `<span><span class='swatch bar_${GROUPS[group]}'></span>${drugs[group]}</span>`);
 	return `<div class='panel_head'>
 			<h2><select aria-label='${menu_name}' aria-describedby='tip' data-tip='${tip}'>${options.join('')}</select></h2>
 			<p class='legend'>${legend.join('')}</p>
@@ -50,9 +51,10 @@ function renderBar(share, group, lines) {
 
 /** One category: its bars, its name, and the exact numbers shown when it is pointed at. */
 function renderCategory(name, counts, shares, lines, {A, B}, columns) {
-	const rows = [A, B].map((drug, group) => `<tr><th>${drug}</th><td>${formatCount(counts[group])}</td><td>${formatCount(shares[group])}</td></tr>`);
+	const drugs = [A, B];
+	const rows = GROUP_ORDER.map(group => `<tr><th>${drugs[group]}</th><td>${formatCount(counts[group])}</td><td>${formatCount(shares[group])}</td></tr>`);
 	const tip = `<table><tr><th>${name}</th><td>${columns.join('</td><td>')}</td></tr>${rows.join('')}</table>`;
-	return `<div class='category' tabindex='0' data-tip='${tip}'><div class='bar_pair'>${shares.map((share, group) => renderBar(share, group, lines)).join('')}</div><p class='note'>${name}</p></div>`;
+	return `<div class='category' tabindex='0' data-tip='${tip}'><div class='bar_pair'>${GROUP_ORDER.map(group => renderBar(shares[group], group, lines)).join('')}</div><p class='note'>${name}</p></div>`;
 }
 
 /** How the patients of each drug are spread over the categories of the chosen entry, in percent of the drug's patients (study_specs 2.15). */

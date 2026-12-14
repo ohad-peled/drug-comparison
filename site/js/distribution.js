@@ -6,7 +6,7 @@ const MOST_EARLIER_OUTCOMES = 3;
 
 /** One entry per filter (study_specs 2.15): the number of categories, and the category of a kept patient. Category limits lie on the values the filters offer. */
 const ENTRIES = {
-	F1: {categories: 2, categoryOf: facts => Number(facts.start_day_b < facts.start_day_a)},
+	F1: {categories: 2, categoryOf: facts => Number(facts.start_day_a < facts.start_day_b)},
 	F2: {categories: 4, categoryOf: facts => countStartsReached([-365, 1, 366], facts.first_diagnosis_day - facts.day_zero)},
 	F3: {categories: 4, categoryOf: facts => countStartsReached([90, 180, 365], facts.day_zero - facts.first_record_day)},
 	F14: {categories: 3, categoryOf: facts => countStartsReached([0, 1], facts.day_zero - facts.first_other_drug_day)},
